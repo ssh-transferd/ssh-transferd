@@ -2,7 +2,10 @@
 # Build once from the exact binaries/libraries installed in the image.
 set -eu
 jail=${1:?jail destination required}
-mkdir -p "$jail/bin" "$jail/usr/bin" "$jail/usr/lib/ssh" "$jail/etc"
+mkdir -p "$jail/bin" "$jail/usr/bin" "$jail/usr/lib/ssh" "$jail/etc" "$jail/dev"
+mknod -m 0666 "$jail/dev/null" c 1 3
+printf 'root:x:0:0:root:/:/bin/sh\n' > "$jail/etc/passwd"
+printf 'root:x:0:\n' > "$jail/etc/group"
 copy_binary() {
     src=$1; dst=$2
     cp -L "$src" "$jail$dst"
@@ -21,3 +24,4 @@ cp "$(dirname "$0")/transfer-gate.sh" "$jail/usr/bin/transfer-gate"
 chmod 0755 "$jail/usr/bin/transfer-gate"
 chown -R 0:0 "$jail"
 chmod -R go-w "$jail"
+chmod 0666 "$jail/dev/null"

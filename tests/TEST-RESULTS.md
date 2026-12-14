@@ -1,4 +1,25 @@
-# Test results — 2026-12-13
+# Test results — 2026-12-14
+
+Environment: macOS on Apple Silicon with Docker Desktop, Alpine 3.24.4 containers,
+and rsync 3.5.2 on the client. ARM64 ran natively; AMD64 ran under emulation.
+
+Passed:
+- Unit tests and POSIX shell syntax checks (`./tests/unit.sh`).
+- Docker image builds for Linux ARM64 and AMD64.
+- Full `tests/integration.sh` suite against both images: OpenSSH authentication
+  in all four modes, SFTP/SCP/rsync transfers, read-only access and isolation,
+  interrupted upload with partial-file reuse, key revocation, restart and host
+  key persistence.
+- Trivy scans of both images: zero HIGH or CRITICAL vulnerabilities, including
+  unfixed findings, using the database downloaded on the test date.
+- `git diff --check`.
+
+The integration test waits for actual upload data before interrupting the
+connection and refreshes the ephemeral Docker host port after restart.
+GitHub Actions has not been rerun with these changes. AMD64 validation was
+emulated, not performed on a native AMD64 host.
+
+## Previous results — 2026-12-13
 
 Actual environment: Linux x86_64, Debian 13, rsync 3.4.1 (host test dependency, NOT the image version). No Docker, OpenSSH server or SSH client available.
 

@@ -102,15 +102,29 @@ both_remote -rt "$root/payload" both@127.0.0.1::data/both
 # Interrupted upload: send part of an 8 MiB file and resume with the same options.
 dd if=/dev/urandom of="$root/large" bs=1024 count=8192 2>/dev/null
 rsync -e "ssh -F $root/ssh_config -o BatchMode=yes -i $root/keys/alice" -rt --partial-dir=.rsync-partial --bwlimit=256 "$root/large" alice@127.0.0.1::data/ &
-pid=$!; sleep 5; kill -TERM "$pid"; if wait "$pid"; then echo "Expected interrupted transfer" >&2; exit 1; fi
+pid=$!
+# Wait for received data rather than assuming SSH connected within five seconds.
+n=0
+until docker exec "$container" sh -c 'for f in /jails/alice/data/.large.*; do [ ! -s "$f" ] || exit 0; done; exit 1'; do
+    n=$((n+1)); [ "$n" -lt 30 ] || { kill -TERM "$pid"; wait "$pid" || :; echo 'Upload did not start' >&2; exit 1; }; sleep 1
+done
+kill -TERM "$pid"; if wait "$pid"; then echo "Expected interrupted transfer" >&2; exit 1; fi
 # Confirm actual partial data survived, and that rsync reuses it.
-docker exec "$container" test -s /jails/alice/data/.rsync-partial/large
+n=0
+until docker exec "$container" test -s /jails/alice/data/.rsync-partial/large; do
+    n=$((n+1)); [ "$n" -lt 30 ] || { echo 'Partial upload was not preserved' >&2; exit 1; }; sleep 1
+done
 LC_ALL=C remote alice -rt --stats --partial-dir=.rsync-partial "$root/large" alice@127.0.0.1::data/ > "$root/resume-stats"
 awk '/^Matched data:/ {gsub(/,/,"",$3); if($3>0) ok=1} END{exit !ok}' "$root/resume-stats"
 remote alice -rt alice@127.0.0.1::data/large "$root/out/large"; cmp "$root/large" "$root/out/large"
 # Revocation and same host identity on restart; source duplicate never rewritten.
 rm "$root/config/keys/alice/extra.pub"
 docker restart "$container" >/dev/null
+# Docker may assign a different ephemeral host port after a restart.
+port=$(docker port "$container" 22/tcp | head -1 | sed 's/.*://')
+sed "s/^  Port .*/  Port $port/" "$root/ssh_config" > "$root/ssh_config.new"
+mv "$root/ssh_config.new" "$root/ssh_config"
+printf '[127.0.0.1]:%s %s\n' "$port" "$hostkey" > "$root/known_hosts"
 n=0; until remote alice -rt alice@127.0.0.1::data/from-rsync "$root/out/restart"; do n=$((n+1)); [ "$n" -lt 30 ]; sleep 1; done
 cmp "$root/payload" "$root/out/restart"
 negative remote extra -rt alice@127.0.0.1::data/private.txt "$root/out/no"
