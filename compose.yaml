@@ -1,0 +1,16 @@
+services:
+  ssh-transferd:
+    build: .
+    image: ssh-transferd:0.1.0
+    restart: unless-stopped
+    ports:
+      - "${SSH_BIND:-127.0.0.1}:${SSH_PORT:-2222}:22"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./config:/config:ro
+      - hostkeys:/hostkeys
+      - ./data/alice:/jails/alice/data:rw
+      - ./data/bob:/jails/bob/data:ro
+volumes:
+  hostkeys:

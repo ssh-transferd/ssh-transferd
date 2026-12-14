@@ -1,0 +1,31 @@
+services:
+  ssh-transferd:
+    build: ../..
+    image: ssh-transferd:0.1.0
+    ports:
+      - "127.0.0.1:2222:22"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ../../config:/config:ro
+      - hostkeys:/hostkeys
+      - alice:/jails/alice/data:rw
+      - bob:/jails/bob/data:ro
+  init-data:
+    image: ssh-transferd:0.1.0
+    profiles: [init]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        chown 10001:10001 /init/alice
+        chmod 0700 /init/alice
+        chown 10002:10002 /init/bob
+        chmod 0700 /init/bob
+    volumes:
+      - alice:/init/alice
+      - bob:/init/bob
+volumes:
+  hostkeys:
+  alice:
+  bob:

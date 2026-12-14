@@ -1,0 +1,20 @@
+services:
+  ssh-transferd:
+    build: ../..
+    image: ssh-transferd:0.1.0
+    ports:
+      - "127.0.0.1:2222:22"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./config:/config:ro
+      - hostkeys:/hostkeys
+      - ./data/charlie:/jails/charlie/data:rw
+    secrets:
+      - source: charlie_password
+        target: charlie.hash
+secrets:
+  charlie_password:
+    file: ./secrets/charlie.hash
+volumes:
+  hostkeys:

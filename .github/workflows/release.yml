@@ -1,0 +1,48 @@
+name: Manual release candidate
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Existing Git tag, e.g. v0.1.0'
+        required: true
+      approved:
+        description: 'CI passed; license notices and source obligations verified'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    if: inputs.approved
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version }}
+      - name: Validate tag and registry name
+        id: meta
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          printf '%s\n' "$VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'
+          git rev-parse --verify "refs/tags/$VERSION" || exit 1
+          repo=$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
+          echo "image=ghcr.io/$repo:${VERSION#v}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.image }}
+          sbom: true
+          provenance: mode=max

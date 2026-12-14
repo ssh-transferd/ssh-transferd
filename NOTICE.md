@@ -1,0 +1,5 @@
+# Third-party components and redistribution
+
+The MIT license covers only this project's own scripts, configuration and documentation. The repository does not vendor atmoz/sftp source. Images contain upstream Alpine, BusyBox, musl, OpenSSH, rsync and libraries, each under their respective licenses. The complete package list and license metadata must be captured for each published build. Copying binaries into a jail does not alter their licenses.
+
+Before distributing images publicly, ensure the applicable license notices and corresponding source obligations are fulfilled (including GPL-covered rsync and BusyBox). Merely pointing to an upstream project or attaching an SBOM may not satisfy these obligations. Record exact package versions, source packages/patches and build instructions and provide compliant source access with each release. The archive is source code only and does not contain upstream binaries. The release workflow is intentionally manual pending these checks. Review the project copyright attribution before publishing.
