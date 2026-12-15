@@ -21,9 +21,7 @@ jobs:
         run: ./tests/unit.sh
       - name: Perl tooling and release policy tests
         run: |
-          sudo apt-get install -y --no-install-recommends perltidy
           perl -c tests/acceptance/ssh-transferd-acceptance.pl
-          perltidy -st tests/acceptance/ssh-transferd-acceptance.pl | diff - tests/acceptance/ssh-transferd-acceptance.pl
           prove tests/acceptance/t
           sh tests/release/policy.sh
           sh tests/release/transport.sh

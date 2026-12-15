@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — 2026-12-15 (development)
+
+- Keep Perl formatting local and remove the version-dependent perltidy comparison
+  from CI; retain Perl syntax checks and automated tests.
+- Split the SFTP probe's loop, assertion and eval return onto separate lines so
+  perltidy 20230309 (Ubuntu 24.04 CI) and 20260826 produce identical formatting.
+  The probe's behavior and formatting configuration are unchanged.
+
 ## 0.2.0 — 2026-12-15 (development)
 
 - Integrate the V12 acceptance harness with explicit local-image selection, image-ID pinning and regression checks for the original catalog.

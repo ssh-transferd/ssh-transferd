@@ -691,7 +691,11 @@ sub forwarding_sftp_probe {
     while ( mono() < $end && !$interrupted ) { my $data = readf("$j->{base}.stdout") ;
       if ( length($data) >= 9 ) { my ( $len, $type, $ver ) = unpack( 'NCN', $data ) ; check( $len >= 5 && $len <= 1048576 && $type == 2 && $ver == 3, 'Invalid SFTP VERSION packet' ) ; if ( length($data) >= 4 + $len ) { $valid = 1 ; last ; } }
       sleep .05 ;
-    } check( $valid, 'Complete SFTP VERSION packet missing' ) ; 1  } ; my $err = $@ ;
+    }
+    check( $valid, 'Complete SFTP VERSION packet missing' ) ;
+    1 ;
+  } ;
+  my $err = $@ ;
   close $fh ; stop_job($j) unless $ok ; my $r = finish($j) ; die $err unless $ok ; success($r) ; return $r ;
 }
 
