@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 — 2026-12-15 (development)
+
+- Disable rsync reverse DNS lookup globally to remove the fixed per-session delay.
+  Maintainer-provided PERF-03 measurements on GHCR image 0.1.1: original
+  configuration 5.581 s; reverse lookup disabled 0.548 s; forward lookup
+  disabled 5.581 s; both disabled 0.543 s; original configuration restored
+  5.562 s. Only `reverse lookup = no` is added; forward lookup is unchanged.
+  The repository defines no hostname-based `hosts allow` or `hosts deny` rules.
+  Add regression coverage for the global directive in both RO and RW configurations.
+
 ## 0.1.1 — 2026-12-14 (development)
 
 - Use native APK minimum-version constraints instead of parsing package descriptions.

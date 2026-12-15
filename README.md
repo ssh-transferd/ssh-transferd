@@ -4,7 +4,7 @@
 
 A small Alpine-only container for SFTP, modern SCP and rsync daemon over SSH. Every account uses the same three protocols, the same data directory and one of two access modes (`rw` or `ro`). No interactive shell, no Python, no Perl, no Bash, no database, no separate rsync port.
 
-> v0.1.1 — development release. Local Alpine/Docker/OpenSSH integration tests passed on ARM64 and emulated AMD64, with no HIGH or CRITICAL Trivy findings. Native CI validation and an independent security review remain required before public Internet exposure.
+> v0.1.2 — development release. Disables rsync reverse DNS lookup to remove per-session latency confirmed by PERF-03 on v0.1.1. See tests/TEST-RESULTS.md for prior integration and scan results. Native CI validation and an independent security review remain required before public Internet exposure.
 
 ## Quick start
 

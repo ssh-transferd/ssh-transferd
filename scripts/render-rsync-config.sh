@@ -5,6 +5,7 @@ cat <<CONFIG
 use chroot = no
 numeric ids = yes
 timeout = 600
+reverse lookup = no
 [data]
     path = /data
     list = yes

@@ -35,5 +35,13 @@ grep -q 'PasswordAuthentication no' "$t/key"
 grep -q 'PubkeyAuthentication no' "$t/password"
 scripts/render-rsync-config.sh ro | grep -q 'read only = yes'
 scripts/render-rsync-config.sh rw | grep -q 'read only = no'
+for access in ro rw; do
+    scripts/render-rsync-config.sh "$access" > "$t/rsync-$access"
+    awk '
+        /^\[/ { section=1 }
+        /^reverse lookup = no$/ { count++; if (section) bad=1 }
+        END { exit bad || count!=1 }
+    ' "$t/rsync-$access" || fail "missing global reverse lookup setting for $access"
+done
 deny env SSH_ORIGINAL_COMMAND='rsync --server --daemon .; id' scripts/transfer-gate.sh
 printf 'PASS syntax, user parsing, key association, duplicate preservation, revocation, auth configuration and command rejection\n'
