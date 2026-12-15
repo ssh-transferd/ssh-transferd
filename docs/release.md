@@ -93,3 +93,27 @@ fixture directories. Inspect archives before sharing because diagnostic logs may
 still contain sensitive information. Retention is seven days. Compare a failed
 run with a successful run using the same inputs and revision. No retry or extra
 latency is introduced by this workflow option.
+
+### Trace the client on native GitHub runners
+
+For the rsync/SSH shutdown race, start **Manual full acceptance** on `main` with
+`image=local`, `storage=volume`, `filter=^RO-05-concurrent$`, and
+`strace=processes`. This records rsync's process creation, signals and exits while
+leaving SSH untraced to reduce scheduling changes. Then compare a run using
+`strace=full`, which follows SSH children and includes writes and polling.
+Neither mode adds sleeps, retries or sudo to the test command. Debug logging and
+the harness archive are enabled automatically. Normal runs default to `strace=off`.
+
+Tracing is restricted to this synthetic-data scenario: an empty filter selects it
+when tracing is enabled; another filter is rejected. Read syscalls are deliberately
+excluded to avoid dumping generated private-key file contents. Traces can still
+contain diagnostic paths, test data and protocol bytes; review before sharing.
+
+Download both `strace-ubuntu-24.04-arm-processes` (or `-full`) and the corresponding
+`debug-ubuntu-24.04-arm` artifact. The trace artifact includes client/kernel versions
+and the Git revision in `environment.txt`. AMD64 produces the same artifacts for
+comparison. Trace directories are unique for each rsync invocation, including the
+initial dependency check. Artifacts remain available for seven days even if a test
+fails. `strace` changes scheduling, so a successful traced run does not disprove
+an intermittent race. Start a new run to collect another observation; do not
+silently rerun or relax failed assertions inside the harness.

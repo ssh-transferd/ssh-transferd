@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.6 — 2026-12-15 (development)
+
+- Add opt-in native GitHub syscall tracing for RO-05-concurrent, with lightweight
+  rsync process/signal tracing or full rsync/SSH tracing and separate diagnostic
+  artifacts. Keep normal acceptance unchanged and exclude private-key reads.
+
 ## 0.2.5 — 2026-12-15 (development)
 
 - Add optional test filtering and opt-in SSH debug archives to the manual
