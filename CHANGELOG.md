@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 — 2026-12-15 (development)
+
+- Space expected authentication failures in the integration test so OpenSSH's
+  default per-source penalties expire between cases. Faster rsync sessions
+  after the reverse DNS fix exposed accumulated penalties that blocked later
+  valid logins. Server configuration and `PerSourcePenalties` remain unchanged.
+
 ## 0.1.2 — 2026-12-15 (development)
 
 - Disable rsync reverse DNS lookup globally to remove the fixed per-session delay.

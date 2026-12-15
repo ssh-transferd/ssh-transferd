@@ -1,4 +1,21 @@
-# Test results — 2026-12-14
+# Test results — 2026-12-15
+
+Environment: macOS on Apple Silicon with Docker Desktop, ARM64 natively and
+AMD64 under emulation, using locally built 0.1.2 images and rsync 3.5.2 clients.
+
+- Reproduced the integration failure after expected authentication failures.
+  Server logs reported an active 16.603-second per-source failed-authentication
+  penalty and dropped the subsequent valid connection.
+- Added six-second spacing after expected authentication failures to let the
+  default five-second authfail/invaliduser penalties expire. No production
+  OpenSSH settings were changed.
+- Passed unit tests, Docker builds and full integration suites on both images,
+  including valid two-factor authentication, interrupted transfer/resumption,
+  restart, key revocation and host identity persistence.
+- Passed `git diff --check`. Native GitHub runner validation remains pending;
+  the CI logs used rsync 3.2.8 clients, unlike these local tests.
+
+## Previous results — 2026-12-14
 
 Environment: macOS on Apple Silicon with Docker Desktop, Alpine 3.24.4 containers,
 and rsync 3.5.2 on the client. ARM64 ran natively; AMD64 ran under emulation.

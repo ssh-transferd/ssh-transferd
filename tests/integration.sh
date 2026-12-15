@@ -61,6 +61,10 @@ printf '%s\n' "${TEST_PASSWORD:-test-only-password}"
 ASK
 chmod 0700 "$root/askpass"
 negative() { if "$@" >"$root/negative.log" 2>&1; then echo "UNEXPECTED SUCCESS: $*" >&2; exit 1; fi; }
+# All clients share one source IP. Let OpenSSH's default five-second authfail
+# and invaliduser penalties expire so expected failures cannot accumulate and
+# block later tests (or make another negative test pass for the wrong reason).
+negative_auth() { negative "$@"; sleep 6; }
 remote() { key=$1; shift; rsync -e "ssh -F $root/ssh_config -o BatchMode=yes -i $root/keys/$key" "$@"; }
 password_remote() { rsync -e "ssh -F $root/ssh_config -o PreferredAuthentications=password -o PubkeyAuthentication=no" "$@"; }
 both_remote() { rsync -e "ssh -F $root/ssh_config -i $root/keys/both" "$@"; }
@@ -77,7 +81,7 @@ grep -q 'private bob' "$root/out/shared-key"
 remote bob -rt bob@127.0.0.1::data/private.txt "$root/out/bob"
 sftp_cmd bob bob "get /data/private.txt $root/out/bob-sftp"
 scp_cmd bob bob@127.0.0.1:/data/private.txt "$root/out/bob-scp"
-negative remote extra -rt bob@127.0.0.1::data/private.txt "$root/out/wrong-key"
+negative_auth remote extra -rt bob@127.0.0.1::data/private.txt "$root/out/wrong-key"
 negative remote bob -rt "$root/payload" bob@127.0.0.1::data/no
 negative sftp_cmd bob bob "put $root/payload /data/no"
 negative sftp_cmd bob bob 'rm /data/private.txt'
@@ -87,17 +91,17 @@ negative remote alice -rt alice@127.0.0.1::data/../../bob/data/private.txt "$roo
 negative sftp_cmd alice alice "get /../bob/data/private.txt $root/out/no"
 negative ssh -F "$root/ssh_config" -o BatchMode=yes -i "$root/keys/alice" alice@127.0.0.1 id
 negative ssh -F "$root/ssh_config" -o BatchMode=yes -i "$root/keys/alice" -W 127.0.0.1:22 alice@127.0.0.1
-negative remote alice -rt root@127.0.0.1::data/private.txt "$root/out/no"
+negative_auth remote alice -rt root@127.0.0.1::data/private.txt "$root/out/no"
 password_remote -rt "$root/payload" charlie@127.0.0.1::data/from-password
-negative remote alice -rt charlie@127.0.0.1::data/private.txt "$root/out/no"
+negative_auth remote alice -rt charlie@127.0.0.1::data/private.txt "$root/out/no"
 TEST_PASSWORD=wrong; export TEST_PASSWORD
-negative password_remote -rt charlie@127.0.0.1::data/private.txt "$root/out/no"
+negative_auth password_remote -rt charlie@127.0.0.1::data/private.txt "$root/out/no"
 unset TEST_PASSWORD
-negative password_remote -rt alice@127.0.0.1::data/private.txt "$root/out/no"
+negative_auth password_remote -rt alice@127.0.0.1::data/private.txt "$root/out/no"
 remote either -rt "$root/payload" either@127.0.0.1::data/key
 password_remote -rt "$root/payload" either@127.0.0.1::data/password
-negative remote both -rt both@127.0.0.1::data/private.txt "$root/out/no"
-negative password_remote -rt both@127.0.0.1::data/private.txt "$root/out/no"
+negative_auth remote both -rt both@127.0.0.1::data/private.txt "$root/out/no"
+negative_auth password_remote -rt both@127.0.0.1::data/private.txt "$root/out/no"
 both_remote -rt "$root/payload" both@127.0.0.1::data/both
 # Interrupted upload: send part of an 8 MiB file and resume with the same options.
 dd if=/dev/urandom of="$root/large" bs=1024 count=8192 2>/dev/null
