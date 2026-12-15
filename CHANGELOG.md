@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 — 2026-12-15 (development)
+
+- Upgrade report uploads to actions/upload-artifact v7 (Node.js 24) in CI,
+  acceptance and release workflows to remove Node.js 20 deprecation warnings.
+
 ## 0.2.1 — 2026-12-15 (development)
 
 - Keep Perl formatting local and remove the version-dependent perltidy comparison

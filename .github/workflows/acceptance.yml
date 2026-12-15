@@ -36,7 +36,7 @@ jobs:
             set -- --image "$IMAGE"
           fi
           perl tests/acceptance/ssh-transferd-acceptance.pl "$@" --suite full --storage "$STORAGE" --output-dir "$RUNNER_TEMP/acceptance"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: full-${{ matrix.runner }}

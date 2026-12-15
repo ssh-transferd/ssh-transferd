@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/acceptance"
           perl tests/acceptance/ssh-transferd-acceptance.pl --local-image ssh-transferd:ci --suite smoke --output-dir "$RUNNER_TEMP/acceptance"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: acceptance-${{ matrix.runner }}
