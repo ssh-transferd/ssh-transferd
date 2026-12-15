@@ -10,6 +10,14 @@ on:
         type: choice
         options: [volume, bind]
         default: volume
+      filter:
+        description: 'Optional test ID regex; empty runs the full suite'
+        type: string
+        default: ''
+      debug:
+        description: 'Verbose SSH diagnostics and diagnostic archive (review before sharing)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -27,6 +35,8 @@ jobs:
         env:
           IMAGE: ${{ inputs.image }}
           STORAGE: ${{ inputs.storage }}
+          FILTER: ${{ inputs.filter }}
+          DEBUG: ${{ inputs.debug }}
         run: |
           mkdir -p "$RUNNER_TEMP/acceptance"
           if [ "$IMAGE" = local ]; then
@@ -35,7 +45,20 @@ jobs:
           else
             set -- --image "$IMAGE"
           fi
+          if [ -n "$FILTER" ]; then
+            set -- "$@" --filter "$FILTER"
+          fi
+          if [ "$DEBUG" = true ]; then
+            set -- "$@" --debug --archive-log
+          fi
           perl tests/acceptance/ssh-transferd-acceptance.pl "$@" --suite full --storage "$STORAGE" --output-dir "$RUNNER_TEMP/acceptance"
+      - name: Upload opt-in debug archive
+        uses: actions/upload-artifact@v7
+        if: ${{ always() && inputs.debug }}
+        with:
+          name: debug-${{ matrix.runner }}
+          path: ssh-transferd-acceptance-*.tar.gz
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -77,3 +77,19 @@ The **Manual full acceptance** workflow supports local builds or published refer
 and one selected storage backend; both MOUNT scenarios already exercise volume and
 bind. CI uploads only JSON, Markdown and JUnit reports for seven days, never whole
 run directories, credentials, or archives. Review diagnostics before sharing.
+
+## Debug an intermittent acceptance failure
+
+In GitHub Actions, start a new **Manual full acceptance** run on the branch
+containing the workflow changes. Set `image` to `local`, `storage` to `volume`,
+`filter` to `^RO-05-concurrent$`, and enable `debug`. The harness selects the
+scenario and its prerequisites, retaining the five concurrent writes and existing
+pacing. An empty filter still runs full acceptance; debug defaults to off.
+
+Download the `debug-ubuntu-24.04-arm` and `debug-ubuntu-24.04` artifacts after the
+run, including failed runs. They contain the harness diagnostic archive: command
+logs, stdout/stderr, server logs and reports, excluding stdin dumps and secret
+fixture directories. Inspect archives before sharing because diagnostic logs may
+still contain sensitive information. Retention is seven days. Compare a failed
+run with a successful run using the same inputs and revision. No retry or extra
+latency is introduced by this workflow option.

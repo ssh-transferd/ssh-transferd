@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5 — 2026-12-15 (development)
+
+- Add optional test filtering and opt-in SSH debug archives to the manual
+  acceptance workflow for targeted comparison of intermittent failures.
+
 ## 0.2.4 — 2026-12-15 (development)
 
 - Capture targeted RO/MOUNT refusal diagnostics (command, exit code and output
