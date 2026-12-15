@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Existing Git tag, e.g. v0.1.0'
+        description: 'Existing SemVer Git tag, e.g. v0.1.3 or v0.1.4-rc.1 (no +build)'
         required: true
       approved:
         description: 'CI passed; license notices and source obligations verified'
@@ -12,25 +12,76 @@ on:
         default: false
 permissions:
   contents: read
-  packages: write
 jobs:
-  publish:
+  acceptance:
     if: inputs.approved
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
     steps:
+      - uses: actions/checkout@v7
+      - name: Validate version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          case "$VERSION" in v*) ;; *) exit 1;; esac
+          jq -n --arg v "${VERSION#v}" '$v' | jq -e -f tools/release/validate.jq
+          git fetch origin "refs/tags/$VERSION:refs/tags/$VERSION"
+          git rev-parse --verify "refs/tags/$VERSION^{commit}"
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.version }}
-      - name: Validate tag and registry name
+          path: candidate
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
+      - run: docker build --pull -t ssh-transferd:release-check candidate
+      - name: Normal acceptance on local candidate
+        run: |
+          mkdir -p "$RUNNER_TEMP/acceptance"
+          perl tests/acceptance/ssh-transferd-acceptance.pl --local-image ssh-transferd:release-check --suite normal --output-dir "$RUNNER_TEMP/acceptance"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-normal-${{ matrix.runner }}
+          path: |
+            ${{ runner.temp }}/acceptance/**/results.json
+            ${{ runner.temp }}/acceptance/**/results.md
+            ${{ runner.temp }}/acceptance/**/junit.xml
+          retention-days: 7
+  publish:
+    needs: acceptance
+    if: inputs.approved
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: ghcr-ssh-transferd-package-writes
+      cancel-in-progress: false
+      queue: max
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    env:
+      RELEASE_DIR: ${{ github.workspace }}/.release-state
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.version }}
+          path: candidate
+      - name: Validate release
         id: meta
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          printf '%s\n' "$VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'
-          git rev-parse --verify "refs/tags/$VERSION" || exit 1
-          repo=$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
-          echo "image=ghcr.io/$repo:${VERSION#v}" >> "$GITHUB_OUTPUT"
+          case "$VERSION" in v*) ;; *) exit 1;; esac
+          version=${VERSION#v}
+          jq -n --arg v "$version" '$v' | jq -e -f tools/release/validate.jq
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "revision=$(git -C candidate rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-qemu-action@v4
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
@@ -38,11 +89,59 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v7
+      - name: Authenticate registry reads
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: tools/release/auth.sh
+      - name: Read exact tag and aliases before any registry write
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          tools/release/snapshot.sh "$VERSION" > "$RELEASE_DIR/before.json"
+          jq '. + {candidate:(.exact // "sha256:0000000000000000000000000000000000000000000000000000000000000000")}' "$RELEASE_DIR/before.json" |
+            jq -e -f tools/release/policy.jq > "$RELEASE_DIR/preflight-plan.json"
+      - name: Build a single candidate index by digest
+        id: build
+        uses: docker/build-push-action@v7
         with:
-          context: .
+          context: candidate
           platforms: linux/amd64,linux/arm64
-          push: true
-          tags: ${{ steps.meta.outputs.image }}
+          outputs: type=image,name=ghcr.io/ssh-transferd/ssh-transferd,push-by-digest=true,name-canonical=true,push=true
+          annotations: index:org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+          labels: |
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+            org.opencontainers.image.revision=${{ steps.meta.outputs.revision }}
           sbom: true
           provenance: mode=max
+      - name: Verify candidate, publish exact tag and promote eligible aliases
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          CANDIDATE_DIGEST: ${{ steps.build.outputs.digest }}
+        run: tools/release/promote.sh "$VERSION"
+      - name: Remove private registry state
+        if: always()
+        run: rm -rf "$RELEASE_DIR"
+  published-smoke:
+    needs: publish
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
+      - name: Smoke exact published index on native runner
+        env:
+          DIGEST: ${{ needs.publish.outputs.digest }}
+        run: perl tests/acceptance/ssh-transferd-acceptance.pl --image "ghcr.io/ssh-transferd/ssh-transferd@$DIGEST" --suite smoke

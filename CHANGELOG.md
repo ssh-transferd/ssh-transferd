@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-12-15 (development)
+
+- Integrate the V12 acceptance harness with explicit local-image selection, image-ID pinning and regression checks for the original catalog.
+- Add native CI acceptance smoke, manual full acceptance and pre/post-publication release checks.
+- Add SemVer-aware GHCR exact tags and non-regressing aliases, serialized publication, fail-closed registry reads and index/attestation checks.
+- Import Perl tooling conventions v1.8.0 while retaining all server-specific instructions and the Perl-free Alpine runtime.
+
 ## 0.1.3 — 2026-12-15 (development)
 
 - Space expected authentication failures in the integration test so OpenSSH's

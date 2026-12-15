@@ -4,11 +4,11 @@
 
 A small Alpine-only container for SFTP, modern SCP and rsync daemon over SSH. Every account uses the same three protocols, the same data directory and one of two access modes (`rw` or `ro`). No interactive shell, no Python, no Perl, no Bash, no database, no separate rsync port.
 
-> v0.1.3 — development release. Disables rsync reverse DNS lookup to remove per-session latency confirmed by PERF-03 on v0.1.1. See tests/TEST-RESULTS.md for prior integration and scan results. Native CI validation and an independent security review remain required before public Internet exposure.
+> v0.2.0 — development release. Adds local and published image acceptance tooling and a SemVer-aware manual GHCR publication workflow. See tests/acceptance/INTEGRATION-RESULTS.md for validation results. Native CI validation and an independent security review remain required before public Internet exposure.
 
 ## Quick start
 
-Requirements: Docker Engine or Docker Desktop with Compose v2; a modern OpenSSH client (9+ for SCP); a modern rsync client (3.x recommended; on macOS, `brew install rsync`). The sample Compose builds locally and binds port 2222 to loopback. Nothing is published to a registry yet.
+Requirements: Docker Engine or Docker Desktop with Compose v2; a modern OpenSSH client (9+ for SCP); a modern rsync client (3.x recommended; on macOS, `brew install rsync`). The sample Compose builds locally and binds port 2222 to loopback. Published images use GHCR; the sample builds locally.
 
 1. Copy your **public** keys to the account directories. The `alice` and `bob` examples must both have at least one key; reuse a public key if you want to test both accounts.
 
@@ -74,12 +74,12 @@ alice:10001:10001:rw:key
 bob:10002:10002:ro:key
 ```
 
-| Field | Values |
-|---|---|
-| `username` | lowercase ASCII account name, 1–32 characters |
-| `uid`, `gid` | distinct IDs per account, 1000–60000 |
-| `access` | `rw` or `ro` (must match Docker mount mode) |
-| `auth` | `key` (default), `password`, `key-or-password`, `key-and-password` |
+| Field        | Values                                                             |
+| ------------ | ------------------------------------------------------------------ |
+| `username`   | lowercase ASCII account name, 1–32 characters                      |
+| `uid`, `gid` | distinct IDs per account, 1000–60000                               |
+| `access`     | `rw` or `ro` (must match Docker mount mode)                        |
+| `auth`       | `key` (default), `password`, `key-or-password`, `key-and-password` |
 
 Each account requires an explicit volume mounted at `/jails/<username>/data`, using the corresponding `rw` or `ro` mode. `/config` must be read-only; `/hostkeys` must be a persistent writable volume. Existing filesystem ownership and permissions remain the administrator's responsibility. The chroot root is owned by root; writable data lives in its `data` subdirectory.
 
@@ -142,3 +142,37 @@ The CI workflow targets `linux/amd64` and `linux/arm64` on native GitHub-hosted 
 ## License
 
 MIT for the project's own files, subject to confirmation of copyright attribution by the repository owner before publication. Alpine packages and upstream programs retain their own licenses. In particular, redistribution of rsync binaries requires compliance with the applicable GPL obligations; see [NOTICE.md](NOTICE.md). No code from atmoz/sftp is included.
+
+## Published images and acceptance
+
+The release policy supports these references (examples do not imply that each alias
+has already been published):
+
+```sh
+docker pull ghcr.io/ssh-transferd/ssh-transferd:0.1.3
+docker pull ghcr.io/ssh-transferd/ssh-transferd:0.1
+docker pull ghcr.io/ssh-transferd/ssh-transferd:latest
+docker pull ghcr.io/ssh-transferd/ssh-transferd:dev
+```
+
+Exact versions are immutable. Stable releases advance eligible `major.minor` and
+`latest` aliases; prereleases advance only `dev`, with SemVer safeguards against
+regression. Images target Linux AMD64 and ARM64. Publication is manually approved;
+see the [release process](docs/release.md).
+
+The standalone Perl [acceptance harness](tests/acceptance/README.md) tests published
+images or a locally built image without pulling that target:
+
+```sh
+docker build -t ssh-transferd:local .
+perl tests/acceptance/ssh-transferd-acceptance.pl --local-image ssh-transferd:local --suite smoke
+perl tests/acceptance/ssh-transferd-acceptance.pl --tag 0.1.3 --suite smoke
+```
+
+It supports smoke/normal/security/stress/full suites, filters, volume/bind storage,
+optional migration from a published image, and Markdown/JSON/JUnit reports and
+sanitized diagnostic archives. On Linux, automatic client selection can use a
+separate Debian 12 client container when native OpenSSH is too old or unavailable.
+That client shares the host Docker socket and therefore has powerful host access;
+run trusted tooling in a dedicated directory. Perl and the client image are test
+requirements only and are excluded from the Alpine server image.

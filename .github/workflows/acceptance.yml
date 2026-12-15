@@ -1,0 +1,47 @@
+name: Manual full acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: 'Published reference, or local to build this checkout'
+        default: local
+        required: true
+      storage:
+        type: choice
+        options: [volume, bind]
+        default: volume
+permissions:
+  contents: read
+jobs:
+  full:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
+      - name: Full acceptance
+        env:
+          IMAGE: ${{ inputs.image }}
+          STORAGE: ${{ inputs.storage }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/acceptance"
+          if [ "$IMAGE" = local ]; then
+            docker build --pull -t ssh-transferd:acceptance .
+            set -- --local-image ssh-transferd:acceptance
+          else
+            set -- --image "$IMAGE"
+          fi
+          perl tests/acceptance/ssh-transferd-acceptance.pl "$@" --suite full --storage "$STORAGE" --output-dir "$RUNNER_TEMP/acceptance"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-${{ matrix.runner }}
+          path: |
+            ${{ runner.temp }}/acceptance/**/results.json
+            ${{ runner.temp }}/acceptance/**/results.md
+            ${{ runner.temp }}/acceptance/**/junit.xml
+          retention-days: 7

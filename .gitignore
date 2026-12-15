@@ -1,0 +1,20 @@
+.env
+/data/
+/hostkeys/
+/secrets/
+*.hash
+*.pem
+*.key
+id_rsa
+id_ed25519
+.DS_Store
+**/data/
+**/secrets/
+**/hostkeys/
+
+# Acceptance outputs
+/tests/acceptance/runs/
+/ssh-transferd-acceptance-*/
+/ssh-transferd-acceptance-*.tar.gz
+*.tdy
+*.ERR
