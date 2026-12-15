@@ -197,6 +197,7 @@ my $project       = "ssh-transferd-test-$run_id" ;
 my $container     = $project ;
 my @platform_args = defined($platform) ? ( '--platform', $platform ) : () ;
 my ( @containers, @volumes, @bind_dirs, @results, @tests, %users, %passwords, %meta ) ;
+my @refusal_diagnostics ;
 my $main_hk ;
 my ( $active, $serial, $pinned, $image_id, $hostkey, $port, $ready, $interrupted ) = ( undef, 0 ) ;
 my $phase = 'setup' ;
@@ -257,7 +258,7 @@ sub spawn {
     exec { $cmd[0] } @cmd or do { print STDERR "exec $cmd[0]: $!\n" ; POSIX::_exit(127) ; } ;
   }
   close $pipe_read if $opts->{pipe_input} ;
-  $active->{$pid} = 1 ; return { pipe_write => $pipe_write, pid => $pid, base => $base, start => time, limit => $opts->{timeout} // $timeout, stdin => exists( $opts->{input} ) ? $stdin : undef, secret => $opts->{secret}, ssh => $is_ssh, unpaced => $opts->{unpaced}, start_mono => mono() } ;
+  $active->{$pid} = 1 ; return { command => [@cmd], pipe_write => $pipe_write, pid => $pid, base => $base, start => time, limit => $opts->{timeout} // $timeout, stdin => exists( $opts->{input} ) ? $stdin : undef, secret => $opts->{secret}, ssh => $is_ssh, unpaced => $opts->{unpaced}, start_mono => mono() } ;
 }
 sub stop_job { my ($j) = @_ ; kill 'TERM', -$j->{pid} ; kill 'TERM', $j->{pid} ; }
 
@@ -270,7 +271,7 @@ sub finish {
   unlink $j->{stdin} if $j->{secret} && defined $j->{stdin} ;
   my $rc = $timed ? 124 : ( $status & 127 ) ? 128 + ( $status & 127 ) : $status >> 8 ;
   logline( "$j->{base} exit=$rc duration=", sprintf( '%.2f', time - $j->{start} ) ) ;
-  my $r = { rc => $rc, out => readf("$j->{base}.stdout"), err => readf("$j->{base}.stderr"), base => $j->{base}, seconds => 0 + sprintf( '%.3f', mono() - $j->{start_mono} ) } ;
+  my $r = { command => $j->{command}, rc => $rc, out => readf("$j->{base}.stdout"), err => readf("$j->{base}.stderr"), base => $j->{base}, seconds => 0 + sprintf( '%.3f', mono() - $j->{start_mono} ) } ;
   if ( $j->{ssh} && !$j->{unpaced} && $rc && $cooldown > 0 ) { my $d = $r->{err} . $r->{out} ; my $pause = connection_failure($d) ? ( $cooldown > 20 ? $cooldown : 20 ) : auth_failure($d) ? $cooldown : 0 ;
 
     # Any unrecognised failed SSH client may have exited before authentication.
@@ -285,7 +286,19 @@ sub denied { my ( $r, $regex, $auth_expected, $gate_expected ) = @_ ; my $d = $r
   check( !connection_failure($d) || $host_expected, "Infrastructure/pre-authentication error is not an expected refusal: $r->{base}" ) ;
   check( !auth_failure($d)       || $auth_expected, "Authentication error is not an operation refusal: $r->{base}" ) ;
   my $expected = $regex // qr/Permission denied|read.only|Operation not permitted|No such file|not found|not a directory|not supported|Only SFTP|Unknown module|module .*not found|administratively prohibited|forwarding failed|request failed|invalid path|invalid argument|symlink has no referent|failed to set (?:permissions|times)|could not make way/i ;
-  check( $d =~ $expected, "Unexpected refusal reason: $r->{base}" ) ;
+  if ( $d !~ $expected && $phase =~ /^(?:RO-|MOUNT-)/ ) {
+
+    # These cases only transfer synthetic data. Never collect stdin or secret fixtures.
+    my $diagnostic = {
+      phase               => $phase,    base                => $r->{base}, exit_code => $r->{rc},
+      stdout_at_assertion => $r->{out}, stderr_at_assertion => $r->{err},
+      observed_at         => stamp(),
+      command             => $r->{command},
+    } ;
+    writef( "$r->{base}.refusal.json", JSON::PP->new->ascii->canonical->pretty->encode($diagnostic) ) ;
+    push @refusal_diagnostics, $diagnostic ;
+  }
+  check( $d =~ $expected, "Unexpected refusal reason (exit=$r->{rc}): $r->{base}" ) ;
 }
 
 sub test          { my ( $id, $desc, $fn, $deps ) = @_ ; push @tests, [ $id, $desc, $fn, $deps // [] ] ; }
@@ -1204,6 +1217,13 @@ for my $t (@tests) { my ( $id, $desc, $fn, $deps ) = @$t ; $phase = $id ; my $st
   }
 }
 $phase = 'cleanup' ;
+for my $diagnostic (@refusal_diagnostics) {
+  my $base = $diagnostic->{base} ;
+  $diagnostic->{stdout_at_cleanup} = readf("$base.stdout") ;
+  $diagnostic->{stderr_at_cleanup} = readf("$base.stderr") ;
+  $diagnostic->{collected_at}      = stamp() ;
+  writef( "$base.refusal.json", JSON::PP->new->ascii->canonical->pretty->encode($diagnostic) ) ;
+}
 my $cleanup_started = mono() ;
 for my $pid ( keys %$active ) { kill 'TERM', -$pid ; kill 'TERM', $pid ; } sleep .2 if keys %$active ; for my $pid ( keys %$active ) { kill 'KILL', -$pid ; kill 'KILL', $pid ; waitpid( $pid, 0 ) ; delete $active->{$pid} ; }
 

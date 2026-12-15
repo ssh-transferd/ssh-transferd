@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4 — 2026-12-15 (development)
+
+- Capture targeted RO/MOUNT refusal diagnostics (command, exit code and output
+  at assertion time versus cleanup) and server failure logs in CI artifacts.
+  Preserve failures and pacing while investigating intermittent rsync refusals;
+  exclude stdin, keys, credentials and unrelated diagnostics from uploads.
+
 ## 0.2.3 — 2026-12-15 (development)
 
 - Restore scalar argument context in acceptance assertions: a successful numeric

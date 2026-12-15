@@ -1,7 +1,7 @@
 services:
   ssh-transferd:
     build: ../..
-    image: ssh-transferd:0.2.3
+    image: ssh-transferd:0.2.4
     ports:
       - "127.0.0.1:2222:22"
     security_opt:

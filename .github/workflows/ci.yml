@@ -46,6 +46,9 @@ jobs:
             ${{ runner.temp }}/acceptance/**/results.json
             ${{ runner.temp }}/acceptance/**/results.md
             ${{ runner.temp }}/acceptance/**/junit.xml
+            ${{ runner.temp }}/acceptance/**/logs/*.refusal.json
+            ${{ runner.temp }}/acceptance/**/logs/RO-*.failure.server.log
+            ${{ runner.temp }}/acceptance/**/logs/MOUNT-*.failure.server.log
           retention-days: 7
       - name: Vulnerability scan
 
