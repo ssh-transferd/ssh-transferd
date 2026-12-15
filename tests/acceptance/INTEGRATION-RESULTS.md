@@ -1,5 +1,21 @@
 # Acceptance integration results
 
+## Follow-up: zero-size assertion regression
+
+The manual full run at commit `3fb5b15` reported the same five size-probe failures
+on both native GitHub architectures (299 PASS, 5 FAIL, 1 optional SKIP). Removing
+the original `check ($$)` prototype changed regex arguments to list context: a
+successful capture of `0` became a false assertion. Restore the original scalar
+context and retain a targeted perlcritic exemption explaining its purpose.
+
+Local validation of this correction: 49 quick assertions passed; the real
+`--filter '^(DATA-06|DATA-11)'` recipe on macOS ARM64 completed with **15 PASS**,
+zero FAIL/SKIP/BLOCKED in 66.43 seconds, including cleanup. No full-suite or native
+Linux rerun was performed. The Node.js warning in that old run came from
+`upload-artifact@v4`; commit `09fbd56` already changes all three workflows to v7.
+
+## Original integration validation
+
 These results describe local validation of the integration prepared for 0.2.0, not a
 published release or successful GitHub Actions run.
 

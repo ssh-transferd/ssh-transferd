@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3 — 2026-12-15 (development)
+
+- Restore scalar argument context in acceptance assertions: a successful numeric
+  regex capturing zero must pass while an interrupted upload has not written data
+  yet. This fixes DATA-06 and DATA-11 upload/batch size probes without changing
+  transfer assertions, retry policies or the server. Add regression tests for zero,
+  nonzero and malformed size output.
+
 ## 0.2.2 — 2026-12-15 (development)
 
 - Upgrade report uploads to actions/upload-artifact v7 (Node.js 24) in CI,

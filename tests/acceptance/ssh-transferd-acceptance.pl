@@ -226,7 +226,9 @@ sub random_bytes { my ($n) = @_ ; open my $f, '<:raw', '/dev/urandom' or die $! 
 sub random_file { my ( $name, $size ) = @_ ; open my $f, '>:raw', $name or die "$name: $!\n" ; while ( $size > 0 ) { my $n = $size > 1048576 ? 1048576 : $size ; print {$f} random_bytes($n) or die "write $name: $!\n" ; $size -= $n ; } close $f or die "$name: $!\n" ; }
 sub token { unpack( 'H*', random_bytes( $_[0] // 12 ) )  }
 sub quote { my $s = shift ; $s =~ s/'/'"'"'/g ; return "'$s'" ; }
-sub check { my ( $ok, $msg ) = @_ ; die "$msg\n" unless $ok ; }
+
+# Scalar context is required: a successful regex capturing "0" is still true.
+sub check ($$) { my ( $ok, $msg ) = @_ ; die "$msg\n" unless $ok ; }    ## no critic (Subroutines::ProhibitSubroutinePrototypes)
 sub same { my ( $a, $b ) = @_ ; check( -f $a && -f $b, "Missing file for integrity check: $a / $b" ) ; open my $fa, '<:raw', $a or die $! ; open my $fb, '<:raw', $b or die $! ; my $ha = Digest::SHA->new(256)->addfile($fa)->hexdigest ; my $hb = Digest::SHA->new(256)->addfile($fb)->hexdigest ; check( $ha eq $hb, "SHA-256 differs: $a / $b" ) ; }
 sub logline { open my $f, '>>', 'logs/commands.log' or die $! ; print {$f} stamp(), ' ', @_, "\n" ; close $f ; }
 
