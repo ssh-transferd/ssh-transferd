@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-16 (development)
+
+- Add a minimal Alpine OpenSSH/SFTP/SCP and rsync client image, with configurable
+  non-root UID/GID and version-locked packages shared with the acceptance image.
+- Add a separate manual GHCR client publication workflow using the existing exact
+  tag, alias, provenance and native architecture checks. Ordinary CI builds and
+  tests local images without publishing them.
+
 ## 0.2.8 — 2026-12-16 (development)
 
 - Preserve rsync refusal diagnostics in acceptance tests by ignoring SIGUSR1 only

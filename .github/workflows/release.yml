@@ -50,6 +50,7 @@ jobs:
             ${{ runner.temp }}/acceptance/**/results.md
             ${{ runner.temp }}/acceptance/**/junit.xml
             ${{ runner.temp }}/acceptance/**/client-image.id
+            ${{ runner.temp }}/acceptance/**/transfer-image.id
             ${{ runner.temp }}/acceptance/**/client-versions.txt
             ${{ runner.temp }}/acceptance/**/logs/*.refusal.json
             ${{ runner.temp }}/acceptance/**/logs/RO-*.failure.server.log
@@ -70,6 +71,7 @@ jobs:
     outputs:
       digest: ${{ steps.build.outputs.digest }}
     env:
+      GHCR_PACKAGE: ssh-transferd/ssh-transferd
       RELEASE_DIR: ${{ github.workspace }}/.release-state
     steps:
       - uses: actions/checkout@v7

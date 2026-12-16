@@ -1,0 +1,182 @@
+name: Manual client release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing vX.Y.Z tag containing the client image and its tests
+        required: true
+      approved:
+        description: Native tests, licenses and corresponding-source obligations reviewed
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    if: inputs.approved
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          case "$VERSION" in v*) ;; *) exit 1;; esac
+          jq -n --arg v "${VERSION#v}" '$v' | jq -e -f tools/release/validate.jq
+          git fetch origin "refs/tags/$VERSION:refs/tags/$VERSION"
+          git rev-parse --verify "refs/tags/$VERSION^{commit}"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.version }}
+          path: candidate
+      - name: Build native client and server candidates
+        run: |
+          docker build -t ssh-transferd-openssh-client:local candidate/clients/openssh-client
+          docker build -t ssh-transferd:client-check candidate
+          TEST_CLIENT_IMAGE=ssh-transferd-openssh-client:local sh candidate/tests/client-image.sh
+      - name: Validate native interoperability and shared test runtime
+        env:
+          ACCEPTANCE_OUTPUT_DIR: ${{ runner.temp }}/acceptance
+          TEST_IMAGE: ssh-transferd:client-check
+          TEST_CLIENT_IMAGE: ssh-transferd-openssh-client:local
+        run: |
+          candidate/tests/acceptance/client.sh sh tests/client-transfer.sh
+          candidate/tests/acceptance/run.sh --local-image ssh-transferd:client-check --suite smoke
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: client-release-check-${{ matrix.runner }}
+          path: |
+            ${{ runner.temp }}/acceptance/**/results.json
+            ${{ runner.temp }}/acceptance/**/results.md
+            ${{ runner.temp }}/acceptance/**/junit.xml
+            ${{ runner.temp }}/acceptance/**/transfer-image.id
+            ${{ runner.temp }}/acceptance/**/client-image.id
+            ${{ runner.temp }}/acceptance/**/client-versions.txt
+          retention-days: 7
+  publish:
+    needs: acceptance
+    if: inputs.approved
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: ghcr-ssh-transferd-package-writes
+      cancel-in-progress: false
+      queue: max
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    env:
+      GHCR_PACKAGE: ssh-transferd/openssh-client
+      RELEASE_DIR: ${{ github.workspace }}/.release-state
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.version }}
+          path: candidate
+      - name: Validate release
+        id: meta
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          case "$VERSION" in v*) ;; *) exit 1;; esac
+          version=${VERSION#v}
+          jq -n --arg v "$version" '$v' | jq -e -f tools/release/validate.jq
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "revision=$(git -C candidate rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Authenticate registry reads
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: tools/release/auth.sh
+      - name: Read exact tag and aliases before any registry write
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          tools/release/snapshot.sh "$VERSION" > "$RELEASE_DIR/before.json"
+          jq '. + {candidate:(.exact // "sha256:0000000000000000000000000000000000000000000000000000000000000000")}' "$RELEASE_DIR/before.json" |
+            jq -e -f tools/release/policy.jq > "$RELEASE_DIR/preflight-plan.json"
+      - name: Build a single candidate index by digest
+        id: build
+        uses: docker/build-push-action@v7
+        with:
+          context: candidate/clients/openssh-client
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            VERSION=${{ steps.meta.outputs.version }}
+            REVISION=${{ steps.meta.outputs.revision }}
+          outputs: type=image,name=ghcr.io/ssh-transferd/openssh-client,push-by-digest=true,name-canonical=true,push=true
+          annotations: index:org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+          labels: |
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+            org.opencontainers.image.revision=${{ steps.meta.outputs.revision }}
+          sbom: true
+          provenance: mode=max
+      - name: Verify candidate, publish exact tag and promote eligible aliases
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          CANDIDATE_DIGEST: ${{ steps.build.outputs.digest }}
+        run: tools/release/promote.sh "$VERSION"
+      - name: Remove private registry state
+        if: always()
+        run: rm -rf "$RELEASE_DIR"
+  published-smoke:
+    needs: publish
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.version }}
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate exact published client
+        env:
+          ACCEPTANCE_TRANSFER_IMAGE: ghcr.io/ssh-transferd/openssh-client@${{ needs.publish.outputs.digest }}
+          TEST_CLIENT_IMAGE: ghcr.io/ssh-transferd/openssh-client@${{ needs.publish.outputs.digest }}
+          TEST_IMAGE: ssh-transferd:published-client-check
+          ACCEPTANCE_OUTPUT_DIR: ${{ runner.temp }}/acceptance
+        run: |
+          docker pull "$TEST_CLIENT_IMAGE"
+          sh tests/client-image.sh
+          docker build -t "$TEST_IMAGE" .
+          tests/acceptance/client.sh sh tests/client-transfer.sh
+          tests/acceptance/run.sh --local-image "$TEST_IMAGE" --suite smoke
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: published-client-${{ matrix.runner }}
+          path: |
+            ${{ runner.temp }}/acceptance/**/results.json
+            ${{ runner.temp }}/acceptance/**/results.md
+            ${{ runner.temp }}/acceptance/**/junit.xml
+            ${{ runner.temp }}/acceptance/**/transfer-image.id
+            ${{ runner.temp }}/acceptance/**/client-image.id
+            ${{ runner.temp }}/acceptance/**/client-versions.txt
+          retention-days: 7

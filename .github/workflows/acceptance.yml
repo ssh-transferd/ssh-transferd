@@ -66,6 +66,7 @@ jobs:
             ${{ runner.temp }}/acceptance/**/results.md
             ${{ runner.temp }}/acceptance/**/junit.xml
             ${{ runner.temp }}/acceptance/**/client-image.id
+            ${{ runner.temp }}/acceptance/**/transfer-image.id
             ${{ runner.temp }}/acceptance/**/client-versions.txt
             ${{ runner.temp }}/acceptance/**/logs/*.refusal.json
             ${{ runner.temp }}/acceptance/**/logs/RO-*.failure.server.log

@@ -1,6 +1,6 @@
 # Release process
 
-Publication remains manual through **Manual release candidate**. Ordinary pushes
+Server publication remains manual through **Manual release candidate**. Ordinary pushes
 and pull requests only test local images. No GitHub release is created by this workflow.
 
 1. Review native AMD64/ARM64 CI, license notices and source distribution obligations.
@@ -102,5 +102,33 @@ All CI and release acceptance commands use the dedicated Alpine test client thro
 `tests/acceptance/run.sh` or `client.sh`. The base image digests and complete APK
 lock are versioned in `tests/acceptance/client/`; native Ubuntu client installation
 and the advanced strace workflow have been removed. See the acceptance guide for
-rebuilding, package availability limits and Docker Desktop routing. The production
+rebuilding, package availability limits and Docker Desktop routing. The public
+OpenSSH/rsync image is built first from `clients/openssh-client/`; the test image
+derives from it and verifies all inherited package versions. The production
 server image never copies the client tools or tests.
+
+## Manual client release
+
+The separate **Manual client release** workflow publishes
+`ghcr.io/ssh-transferd/openssh-client` from this same repository. It requires an
+approved existing SemVer tag containing the client sources and tests; older tags
+without these files cannot publish a client. No push or tag triggers publication.
+Its version is selected from that Git tag, using the same exact-tag and alias
+rules as the server package, independently of server publication.
+
+Native AMD64 and ARM64 jobs build the tagged client/server, verify non-root
+execution and UID/GID handling, and run public-client interoperability and server
+smoke before publication. The publication job selects the allowlisted client
+package through `GHCR_PACKAGE`, uses the repository token, and shares the existing
+registry-write concurrency group. Server publication explicitly selects the
+server package. No namespace can be supplied arbitrarily to these helpers.
+
+After promotion, native jobs pull the exact published client digest, check the
+user-facing image and derive the acceptance client from that same immutable
+reference for server smoke checks. Registry visibility is not changed by the
+workflow. Verify public availability and source/license obligations as part of
+the maintainer release process; SBOM/provenance do not replace that review.
+
+See [client usage and the shared runtime](client-container.md) for credentials,
+host ownership and the `ACCEPTANCE_TRANSFER_IMAGE` digest override. The public
+client needs no Docker socket; only its test derivative requires Docker access.

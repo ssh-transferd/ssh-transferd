@@ -1,6 +1,7 @@
 #!/bin/sh
 # Registry transport used only by the explicitly approved publication job.
 set -eu
+. tools/release/package.sh
 umask 077
 : "${REGISTRY_TOKEN:?authenticated GHCR bearer token required}"
 : "${RELEASE_DIR:?private state directory required}"
@@ -11,7 +12,7 @@ registry_get() {
         curl --config - --silent --show-error --connect-timeout 15 --max-time 120 --proto '=https' \
         --header 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json' \
         --dump-header "$destination.headers" --output "$destination" --write-out '%{http_code}' \
-        "https://ghcr.io/v2/ssh-transferd/ssh-transferd/$resource") || return 1
+        "https://ghcr.io/v2/$GHCR_PACKAGE/$resource") || return 1
     case "$status" in
         200) return 0;;
         404) jq -e 'any(.errors[]?; .code=="MANIFEST_UNKNOWN" or .code=="NAME_UNKNOWN")' "$destination" >/dev/null || return 1; return 4;;

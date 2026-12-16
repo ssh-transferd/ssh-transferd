@@ -12,8 +12,8 @@ while :; do
     next=$(sed -n 's/^[Ll]ink: *<\([^>]*\)>; *rel="next".*/\1/p' "$RELEASE_DIR/tags.json.headers" | tr -d '\r')
     [ -n "$next" ] || break
     case "$next" in
-        /v2/ssh-transferd/ssh-transferd/tags/list\?*) resource=${next#/v2/ssh-transferd/ssh-transferd/};;
-        https://ghcr.io/v2/ssh-transferd/ssh-transferd/tags/list\?*) resource=${next#https://ghcr.io/v2/ssh-transferd/ssh-transferd/};;
+        "/v2/$GHCR_PACKAGE/tags/list?"*) resource=${next#"/v2/$GHCR_PACKAGE/"};;
+        "https://ghcr.io/v2/$GHCR_PACKAGE/tags/list?"*) resource=${next#"https://ghcr.io/v2/$GHCR_PACKAGE/"};;
         *) echo 'Untrusted pagination link' >&2; exit 1;;
     esac
 done

@@ -27,6 +27,8 @@ jobs:
             sh tests/release/transport.sh
             sh tests/release/index.sh
             sh tests/release/promotion.sh
+            sh tests/release/package.sh
+            GHCR_PACKAGE=ssh-transferd/openssh-client sh tests/release/promotion.sh
           '
       - name: Build candidate
         run: docker build --pull -t ssh-transferd:ci .
@@ -34,6 +36,14 @@ jobs:
         env:
           TEST_IMAGE: ssh-transferd:ci
         run: tests/acceptance/client.sh sh tests/integration.sh
+      - name: Public client defaults and interoperability
+        env:
+          TEST_IMAGE: ssh-transferd:ci
+          TEST_CLIENT_IMAGE: ssh-transferd-openssh-client:ci
+        run: |
+          docker build -t "$TEST_CLIENT_IMAGE" clients/openssh-client
+          sh tests/client-image.sh
+          tests/acceptance/client.sh sh tests/client-transfer.sh
       - name: Acceptance smoke with locked client
         run: tests/acceptance/run.sh --local-image ssh-transferd:ci --suite smoke
       - uses: actions/upload-artifact@v7
@@ -45,6 +55,7 @@ jobs:
             .acceptance-runs/**/results.md
             .acceptance-runs/**/junit.xml
             .acceptance-runs/**/client-image.id
+            .acceptance-runs/**/transfer-image.id
             .acceptance-runs/**/client-versions.txt
             .acceptance-runs/**/logs/*.refusal.json
             .acceptance-runs/**/logs/RO-*.failure.server.log
@@ -55,6 +66,14 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ssh-transferd:ci
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          ignore-unfixed: false
+      - name: Client vulnerability scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ssh-transferd-openssh-client:ci
           format: table
           severity: HIGH,CRITICAL
           exit-code: '1'

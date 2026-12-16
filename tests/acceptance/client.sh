@@ -17,8 +17,23 @@ case "$endpoint" in unix://*) ;; *) echo 'A local Docker Unix socket is required
 socket=${endpoint#unix://}
 if [ -S /var/run/docker.sock ]; then socket=/var/run/docker.sock; fi
 [ -S "$socket" ] || { echo 'Docker socket not found' >&2; exit 2; }
-docker build --iidfile "$run/client-image.id" -t ssh-transferd-acceptance:client "$repo/tests/acceptance/client"
+transfer=${ACCEPTANCE_TRANSFER_IMAGE:-}
+local_transfer=''
+if [ -z "$transfer" ]; then
+    transfer=ssh-transferd-openssh-client:acceptance-$(basename "$run")
+    local_transfer=$transfer
+    docker build --iidfile "$run/transfer-image.id" -t "$transfer" "$repo/clients/openssh-client"
+else
+    printf '%s\n' "$transfer" | grep -Eq '^ghcr\.io/ssh-transferd/openssh-client@sha256:[a-f0-9]{64}$' || { echo 'An immutable project client digest is required' >&2; exit 2; }
+    docker pull "$transfer"
+    docker image inspect --format '{{.Id}}' "$transfer" > "$run/transfer-image.id"
+fi
+trap '[ -z "$local_transfer" ] || docker image rm "$local_transfer" >/dev/null 2>&1 || :' EXIT
+docker build --build-arg "TRANSFER_CLIENT=$transfer" --iidfile "$run/client-image.id" -t ssh-transferd-acceptance:client "$repo/tests/acceptance/client"
+[ -z "$local_transfer" ] || docker image rm "$local_transfer" >/dev/null
+trap - EXIT
 image=$(cat "$run/client-image.id")
+transfer_id=$(cat "$run/transfer-image.id")
 case "$(uname -s)" in
     Darwin) connect=host.docker.internal; network=bridge;;
     Linux) connect=''; network=host;;
@@ -36,6 +51,7 @@ exec docker run --rm --network "$network" \
     --env "SSH_TRANSFERD_CONNECT_HOST=$connect" \
     --env "SSH_TRANSFERD_ACCEPTANCE_CLIENT_IMAGE=$image" \
     --env "TEST_IMAGE=${TEST_IMAGE:-}" \
+    --env "TEST_CLIENT_IMAGE=${TEST_CLIENT_IMAGE:-$transfer_id}" \
     --env "SSH_TRANSFERD_SOURCE_REVISION=$revision" \
     --env ACCEPTANCE_GHCR_USER --env ACCEPTANCE_GHCR_PASSWORD \
     "$image" "$@"

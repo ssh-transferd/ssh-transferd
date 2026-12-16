@@ -1,5 +1,34 @@
 # Acceptance integration results
 
+## Shared public transfer client — 2026-12-16
+
+The public Alpine client has 31 locked APKs, OpenSSH 10.3p1 and rsync 3.5.2.
+It uses native su-exec to drop to configurable UID/GID without changing mounted
+data. The acceptance derivative has 62 locked packages and verifies all inherited
+versions. The base update also records current apk-tools/BusyBox/zlib revisions;
+the transfer binary versions are unchanged.
+
+Local ARM64-native validation passed: public-image identity/home/argument/stdin
+checks, public SCP/SFTP/rsync interoperability and RO refusal, the existing full
+shell integration, 74 quick assertions and 19 smoke results (zero failures).
+The AMD64 public image built and passed its identity/tool and real interoperability
+checks under emulation; native AMD64 validation belongs to CI and is not claimed.
+
+Initial public interoperability failed an ownership assertion because the root
+test container saw 0:0 for a file created by UID 13741 on Docker Desktop. The
+corrected check verifies the client-side UID/GID and admits host-view calibration
+only on Docker Desktop with an independently created private witness. Native Linux
+still requires the exact numeric host-view ownership.
+
+Release simulations passed for both allowlisted packages, including client token
+scope, write destinations, exact-tag idempotence and digest-divergence refusal.
+The immutable published-runtime path and rejection of moving references are covered
+by launcher tests. Devel::Cover measured 99.0% statement coverage of that Perl test
+file; this does not measure shell or live-transfer coverage. Trivy found zero
+HIGH/CRITICAL vulnerabilities in the public client's 31 packages on this date.
+Actionlint passed with the existing concurrency.queue exception. No GHCR client
+publication, tag or native GitHub workflow execution was performed locally.
+
 ## Rsync refusal diagnostic correction — 2026-12-16
 
 With the locked rsync 3.5.2/OpenSSH 10.3p1 client on macOS ARM64, repeating

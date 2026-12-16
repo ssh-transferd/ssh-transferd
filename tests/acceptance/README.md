@@ -45,8 +45,15 @@ to the new repository launcher; the old embedded Debian client build is removed.
 
 ## Versions and reproducibility
 
-The client Dockerfile pins the Alpine and Docker CLI base images by multiarchitecture
-index digest. `client/packages.lock` pins every installed APK, including transitive
+The [user-facing Docker client](../../docs/client-container.md) is now the shared
+base for the acceptance image. The launcher builds it locally before the test
+derivative and records both image IDs. The derivative verifies every inherited
+package/version as well as its own complete 62-package lock.
+
+The public client pins Alpine by multiarchitecture digest and its complete runtime
+inventory in `clients/openssh-client/packages.lock`. The acceptance Dockerfile pins
+the additional Docker CLI image by digest. `client/packages.lock` pins every
+installed APK, including transitive
 libraries and the base packages. Current client tools are rsync 3.5.2, OpenSSH
 10.3p1, Perl 5.42.3, OpenSSL 3.5.10 and Docker CLI 27.5.1 / Buildx 0.20.1.
 A build verifies the complete installed package inventory against the lock.
@@ -54,7 +61,8 @@ A build verifies the complete installed package inventory against the lock.
 Package changes require a deliberate lock update, review and tests on both
 architectures. If an old APK is removed from Alpine's repositories, a fresh build
 fails instead of silently choosing a newer tool. Keep the built image by digest
-for long-term reuse; this repository does not publish the client image. A lock
+for long-term reuse; the public client has a separate manual publication workflow.
+The test derivative is built locally and is not published. A lock
 plus pinned base does not guarantee byte-for-byte identical build timestamps or
 continued upstream availability of old packages.
 

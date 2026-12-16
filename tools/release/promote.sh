@@ -3,7 +3,7 @@ set -eu
 . "$(dirname "$0")/registry.sh"
 : "${CANDIDATE_DIGEST:?candidate required}"
 version=$1
-image=ghcr.io/ssh-transferd/ssh-transferd
+image=$GHCR_IMAGE
 "$(dirname "$0")/verify-index.sh" "$CANDIDATE_DIGEST"
 jq --arg d "$CANDIDATE_DIGEST" '. + {candidate:$d}' "$RELEASE_DIR/before.json" |
     jq -e -f tools/release/policy.jq > "$RELEASE_DIR/plan.json"

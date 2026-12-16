@@ -39,6 +39,7 @@ export PATH="$t/bin:$PATH"
 jq -n '{version:"0.1.3",exact:null,tags:[],aliases:{}}' > "$t/before.json"
 tools/release/promote.sh 0.1.3 >/dev/null
 [ "$(wc -l < "$t/writes" | tr -d ' ')" = 3 ]
+grep -F -- "--tag ghcr.io/${GHCR_PACKAGE:-ssh-transferd/ssh-transferd}:0.1.3" "$t/writes" >/dev/null
 # Identical exact tags are not rewritten; only eligible aliases are repaired.
 jq --arg d "$d" '.exact=$d' "$t/before.json" > "$t/new"; mv "$t/new" "$t/before.json"
 : > "$t/writes"

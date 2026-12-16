@@ -4,7 +4,7 @@
 
 A small Alpine-only container for SFTP, modern SCP and rsync daemon over SSH. Every account uses the same three protocols, the same data directory and one of two access modes (`rw` or `ro`). No interactive shell, no Python, no Perl, no Bash, no database, no separate rsync port.
 
-> v0.2.8 — development release. Adds local and published image acceptance tooling and a SemVer-aware manual GHCR publication workflow. See tests/acceptance/INTEGRATION-RESULTS.md for validation results. Native CI validation and an independent security review remain required before public Internet exposure.
+> v0.3.0 — development release. Adds local and published image acceptance tooling and a SemVer-aware manual GHCR publication workflow. See tests/acceptance/INTEGRATION-RESULTS.md for validation results. Native CI validation and an independent security review remain required before public Internet exposure.
 
 ## Quick start
 
@@ -63,6 +63,11 @@ rsync -e 'ssh -p 2222' alice@127.0.0.1::
 ```
 
 The `::data` form with explicit `-e ssh` selects rsync daemon mode **over SSH**. Single-colon rsync, standalone rsync TCP port 873, legacy `scp -O`, arbitrary commands and interactive SSH shells are deliberately not supported. An `rw` account can delete or overwrite files using any supported protocol. `ro` accounts can download but not modify data. The same account can freely switch protocols.
+
+For older machines, see the
+[modern Docker transfer client](docs/client-container.md) for the local image,
+UID/GID options and manual GHCR publication. Legacy SCP and classic rsync remain
+unsupported.
 
 ## Configuration
 
