@@ -87,6 +87,12 @@ Ordinary CI uploads selected reports and refusal diagnostics for seven days.
 `debug` opts into verbose SSH logs and the diagnostic archive; inspect before
 sharing. There is no strace mode, tracing wrapper, retry or extra test delay.
 
+Rsync uses a disposable SSH wrapper that ignores SIGUSR1 so rsync error cleanup
+cannot discard a remote refusal message before SSH forwards it. The wrapper
+executes the normal SSH client (including macOS routing); TERM and timeout
+cancellation remain active. SFTP, SCP and direct SSH use the normal client.
+Refusal text, exit status and read-only storage assertions remain mandatory.
+
 ## Run other checks in the same environment
 
 ```sh

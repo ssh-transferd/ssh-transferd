@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.8 — 2026-12-16 (development)
+
+- Preserve rsync refusal diagnostics in acceptance tests by ignoring SIGUSR1 only
+  in rsync's SSH subprocess, which otherwise may exit before forwarding remote
+  stderr. Keep concurrent writes, strict refusal assertions and cancellation.
+- Reproduce the missing-diagnostic failure locally with locked rsync 3.5.2 and
+  OpenSSH 10.3p1 in both bind and volume modes; the integrated fix passed 100
+  repetitions in each mode. Server configuration and security are unchanged.
+
 ## 0.2.7 — 2026-12-16 (development)
 
 - Replace advanced strace debugging with a dedicated, version-locked Alpine test client used locally and in CI, including modern rsync/OpenSSH and recorded image/tool versions.

@@ -1,5 +1,36 @@
 # Acceptance integration results
 
+## Rsync refusal diagnostic correction — 2026-12-16
+
+With the locked rsync 3.5.2/OpenSSH 10.3p1 client on macOS ARM64, repeating
+RO-05-concurrent on one server reproduced missing refusal text at repetition 28
+with bind storage and repetition 99 with named volumes. A DEBUG2 reproduction
+failed at repetition 6: SSH received 104 bytes of extended data but did not forward
+them before exiting. An additional storage snapshot assertion before checking the
+refusal text confirmed that the RO data remained unchanged in that failure.
+
+A temporary wrapper recorded 500 SIGUSR1 events across 100 successful repetitions
+while allowing SSH to finish. Another experiment ignoring SIGUSR1 passed 100
+repetitions. The integrated fix generates a disposable rsync-only SSH wrapper,
+ignores SIGUSR1 and immediately execs the normal client. It preserves macOS routing,
+strict refusal checks, concurrent writes and TERM cancellation. Server runtime and
+security settings are unchanged.
+
+The five new regression assertions exercise signal survival, refusal output,
+arguments/stdin, exit status and TERM cancellation. All 64 quick assertions and the
+shell unit and release simulation suites passed inside the locked client.
+The integrated fix passed 100 RO-05-concurrent repetitions in each storage mode
+(1,000 concurrent write attempts in total), with strict refusal and storage checks.
+The five signal regression assertions also passed in the AMD64 client under
+emulation; this is not native AMD64 runner validation.
+The targeted acceptance selection (`RO-`, `RW-`, `MOUNT-`, `DATA-06`,
+`DATA-11-rsync`, `OPS-03`, prerequisites and cleanup) finished with 108 PASS,
+zero FAIL/SKIP/BLOCKED in 412.62 seconds. Both mount backends, interrupted
+upload/download resumption and stopping the server during transfer passed.
+Devel::Cover measured 94.8% statement coverage of the new Perl test file; this does
+not measure SSH or shell coverage. Native GitHub AMD64/ARM64 validation remains
+required; Docker Desktop routing and the host kernel differ from those runners.
+
 ## Locked client validation — 2026-12-16
 
 Advanced strace workflow inputs, support script and its tests are removed. A
