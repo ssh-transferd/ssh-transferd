@@ -676,7 +676,7 @@ sub forwarding_sftp_probe {
 
 # Agent requests have no mandatory reply in OpenSSH. Check effective policy and proof request was sent.
 test( 'SSH-02-agent', 'Agent forwarding disabled; client sends actual forwarding request', sub {
-    my $conf = forwarding_config() ; check( $conf =~ /^disableforwarding yes$/m || $conf =~ /^allowagentforwarding no$/m, 'Agent forwarding is enabled' ) ;
+    my $conf = forwarding_config() ; check( $conf =~ /^disableforwarding yes$/mi || $conf =~ /^allowagentforwarding no$/mi, 'Agent forwarding is enabled' ) ;
     skip( 'ssh-agent missing on client', 'ENVIRONMENT' ) unless which('ssh-agent') ; my $sock = 'agent.sock' ;
 
     # Unix socket paths are short on macOS; use a relative socket path from the unique run dir.
@@ -685,7 +685,7 @@ test( 'SSH-02-agent', 'Agent forwarding disabled; client sends actual forwarding
       success($r) ; check( $r->{err} =~ /channel \d+: request (?:auth-agent-req\@openssh\.com|agent-req) confirm \d+/i, 'Client did not send agent forwarding request' ) ; check( length( $r->{out} ) >= 9 && ord( substr( $r->{out}, 4, 1 ) ) == 2, 'SFTP subsystem version packet missing' ) ; 1  } ; my $err = $@ ; stop_job($agent) ; finish($agent) ; unlink 'agent.sock' ; die $err unless $ok ;
 }, \@base ) ;
 test( 'SSH-02-x11', 'X11 forwarding request explicitly refused; SFTP still works', sub {
-    my $conf = forwarding_config() ; check( $conf =~ /^disableforwarding yes$/m || $conf =~ /^x11forwarding no$/m, 'X11 forwarding is enabled' ) ;
+    my $conf = forwarding_config() ; check( $conf =~ /^disableforwarding yes$/mi || $conf =~ /^x11forwarding no$/mi, 'X11 forwarding is enabled' ) ;
 
     # A disposable xauth fixture returns a synthetic cookie; no local X server or user cookie used.
     writef( 'xauth-test', "#!/bin/sh\nprintf '%s\\n' 'localhost/unix:99 MIT-MAGIC-COOKIE-1 00112233445566778899aabbccddeeff'\n" ) ; chmod 0700, 'xauth-test' ; my ( $a, $o ) = auth( 'krw', 'key' ) ;

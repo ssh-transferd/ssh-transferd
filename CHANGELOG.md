@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 — 2026-12-16
+
+- Accept mixed-case OpenSSH `sshd -T` directive names in agent/X11 forwarding
+  prechecks, preserving real forwarding-request and refusal validation.
+
 ## 1.0.3 — 2026-12-16
 
 - Initialize an isolated Docker registry configuration in all eight CI/release

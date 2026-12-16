@@ -1,5 +1,24 @@
 # Acceptance integration results
 
+## OpenSSH effective-policy keyword case — 2026-12-16
+
+Both supplied manual-full runs now reach acceptance on both native architectures:
+302 PASS, 2 FAIL and 1 optional SKIP per job. The only failures are SSH-02-agent
+and SSH-02-x11, before their live requests, at lowercase-only effective-policy
+checks. Local OpenSSH 10.6p2 reproduction emits `DisableForwarding yes` and
+`X11Forwarding no` with mixed-case keywords. The server policy is unchanged.
+
+The two prechecks now compare keywords case-insensitively while retaining their
+required yes/no values and complete-line anchors. A regression test compiling the
+actual harness guards failed four mixed-case disabled-policy cases before the fix.
+All 16 guard assertions now pass, including enabled/missing-policy rejection.
+All 174 tooling assertions and shell units passed in the Alpine client. The
+targeted live ARM64 run passed 7 checks with zero FAIL/SKIP/BLOCKED, including real
+agent/X11 requests, explicit X11 refusal, working SFTP and cleanup (9.45 seconds).
+Perltidy, perlcritic and Markdown checks passed. The full suite and the updated
+native GitHub runs were not re-executed locally; no server configuration,
+OpenSSH option or security restriction was changed.
+
 ## Job-wide Docker authentication isolation — 2026-12-16
 
 The latest supplied log is CI, not manual full acceptance. Both native runner
