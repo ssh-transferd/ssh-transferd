@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.0.0 — 2026-12-16
+
+- Establish the first stable release with the existing SFTP, modern SCP and rsync
+  daemon-over-SSH behavior; classic rsync and legacy SCP remain unsupported.
+
+- Record complete source mappings for both published 0.3.0 images on AMD64/ARM64,
+  with 22 recipe origins, 173 verified source files and native workflow evidence.
+
+- Define the latest stable 1.x support policy for both images and document
+  dispositions of the supplied security review, password cost and transfer modes.
+
+- Document GitHub Issues for ordinary support and GitHub private vulnerability
+  reporting for suspected security issues; activation and notification delivery
+  were tested and confirmed by the maintainer.
+
+- Record published-image verification, the local pre-v1 security review and
+  remaining stable-release evidence and corresponding-source requirements.
+
+- Add a quick sheet for starting the published server and client, verifying the
+  host key and transferring files with modern SCP, SFTP and rsync over SSH.
+
 ## 0.3.0 — 2026-12-16 (development)
 
 - Add a minimal Alpine OpenSSH/SFTP/SCP and rsync client image, with configurable

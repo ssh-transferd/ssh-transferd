@@ -98,9 +98,11 @@ refer to Docker Hub instead.
 
 The **Manual client release** workflow publishes an explicitly approved existing
 SemVer Git tag containing the client files. A push or tag alone does not publish
-it. No published version is asserted by this guide; publication happens only when
-the workflow is run successfully. Select an actual published version or immutable
-digest before setting `SSH_TRANSFERD_CLIENT_IMAGE` in the example above.
+it. Version `0.3.0` has been published; the inspected image digests and review
+results are recorded in the [release evidence](release.md#v1-readiness-review--2026-12-16).
+Select a published version or immutable digest before setting
+`SSH_TRANSFERD_CLIENT_IMAGE` in the example above. For a complete example using
+published server and client images, see the [quick sheet](../QUICKSHEET.md).
 
 The workflow checks defaults and live interoperability on native AMD64/ARM64,
 builds one multiarchitecture index with SBOM/provenance, and applies the existing

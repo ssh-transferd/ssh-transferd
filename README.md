@@ -4,9 +4,12 @@
 
 A small Alpine-only container for SFTP, modern SCP and rsync daemon over SSH. Every account uses the same three protocols, the same data directory and one of two access modes (`rw` or `ro`). No interactive shell, no Python, no Perl, no Bash, no database, no separate rsync port.
 
-> v0.3.0 — development release. Adds local and published image acceptance tooling and a SemVer-aware manual GHCR publication workflow. See tests/acceptance/INTEGRATION-RESULTS.md for validation results. Native CI validation and an independent security review remain required before public Internet exposure.
+> v1.0.0 — first stable release. Supports SFTP, modern SCP and rsync daemon over SSH, with a shared OpenSSH/rsync client. See the [release evidence](docs/release.md#v1-readiness-review--2026-12-16), [security model and review](docs/security.md), and [support policy](SECURITY.md). GHCR image publication remains manual; a Git tag alone does not publish an image.
 
 ## Quick start
+
+For a ready-to-run server and Docker client using published images, see
+[QUICKSHEET.md](QUICKSHEET.md).
 
 Requirements: Docker Engine or Docker Desktop with Compose v2; a modern OpenSSH client (9+ for SCP); a modern rsync client (3.x recommended; on macOS, `brew install rsync`). The sample Compose builds locally and binds port 2222 to loopback. Published images use GHCR; the sample builds locally.
 
@@ -142,11 +145,19 @@ See [architecture](docs/architecture.md), [security model](docs/security.md), an
 sudo ./tests/local-chroot.sh
 ```
 
-The CI workflow targets `linux/amd64` and `linux/arm64` on native GitHub-hosted runners. Neither architecture is certified by this archive. CI includes a vulnerability scan; a separately triggered draft release workflow can build a multiarchitecture manifest with SBOM and provenance once the repository, tests and licensing requirements are ready. See [test status](tests/TEST-RESULTS.md), [release process](docs/release.md), and [ROADMAP.md](ROADMAP.md).
+The CI workflow targets `linux/amd64` and `linux/arm64` on native GitHub-hosted runners. Native release validation is recorded in the [release evidence](docs/release.md#v1-readiness-review--2026-12-16). CI includes vulnerability scans; separate manual release workflows build multiarchitecture manifests with SBOM and provenance. See [test status](tests/TEST-RESULTS.md), [release process](docs/release.md), and [ROADMAP.md](ROADMAP.md).
+
+## Support
+
+Use [GitHub Issues](https://github.com/ssh-transferd/ssh-transferd/issues) for
+ordinary support and bugs. For suspected vulnerabilities, use the private channel
+described in [SECURITY.md](SECURITY.md); do not publish exploit details in Issues.
+From v1.0.0, fixes target the latest stable 1.x release of each image only; see
+the [supported-version policy](SECURITY.md#supported-versions).
 
 ## License
 
-MIT for the project's own files, subject to confirmation of copyright attribution by the repository owner before publication. Alpine packages and upstream programs retain their own licenses. In particular, redistribution of rsync binaries requires compliance with the applicable GPL obligations; see [NOTICE.md](NOTICE.md). No code from atmoz/sftp is included.
+MIT for the project's own files, with the attribution recorded in [LICENSE](LICENSE). Alpine packages and upstream programs retain their own licenses. In particular, redistribution of rsync binaries requires compliance with the applicable GPL obligations; see [NOTICE.md](NOTICE.md). No code from atmoz/sftp is included.
 
 ## Published images and acceptance
 

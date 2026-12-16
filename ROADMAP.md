@@ -1,14 +1,23 @@
 # Roadmap
 
-## Before public release
+## Before stable v1 release
 
-- [ ] Run native AMD64 and ARM64 Docker integration matrix; fix failures.
-- [ ] Run password, key revocation, RO and concurrent-session tests on current Alpine.
-- [ ] Audit privilege drop, jail file permissions and filesystem isolation, including malicious symlinks.
-- [ ] Verify image size, CVE scan and actual build provenance/SBOM.
-- [ ] Confirm project name, registry namespaces, copyright and upstream source redistribution obligations.
-- [ ] Enable private vulnerability reporting and document maintainer contact.
-- [ ] Publish immutable versioned tags, then latest only after acceptance.
+- [x] Run native AMD64 and ARM64 release checks (v0.3.0 server/client workflows reported successful by the maintainer).
+- [x] Record successful public server/client workflow URLs and preserve inspected public SBOM/provenance and local security evidence.
+- [ ] Attach the reviewed source/evidence assets to the manual GitHub release and preserve authenticated workflow reports.
+- [x] Run password, key revocation, RO and concurrent-session security acceptance against the published Alpine v0.3.0 server (local native ARM64).
+- [x] Review privilege drop, jail construction and isolation source paths locally; record scope and limitations in docs/security.md.
+- [x] Verify malicious-symlink confinement in the published-image security suite.
+- [x] Assess the security review supplied by the maintainer and record each finding/disposition in docs/security.md (no claim of audit certification).
+- [x] Define support for the latest stable 1.x server/client releases in SECURITY.md, effective when v1.0.0 is published.
+- [x] Verify published image sizes, HIGH/CRITICAL scans and SBOM/provenance payload consistency (2026-12-16; see docs/release.md).
+- [x] Retain the established project name, GHCR namespaces and LICENSE attribution; record all source mappings and collect/verify sources for the published images.
+- [x] Enable GitHub private vulnerability reporting (confirmed by the maintainer) and document GitHub Issues/private reports in SECURITY.md.
+- [x] Confirm receipt of private vulnerability report notifications (tested and confirmed by the maintainer on 2026-12-16).
+- [ ] Prepare/tag v1.0.0 with maintainer approval, run both native manual publishers and verify v1 source mapping before the manual GitHub release.
+
+See the dated [v1 readiness review](docs/release.md#v1-readiness-review--2026-12-16)
+for verified published digests, local checks and remaining release gates.
 
 ## Later, only if justified
 

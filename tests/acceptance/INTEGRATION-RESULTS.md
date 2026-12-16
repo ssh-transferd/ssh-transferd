@@ -1,5 +1,22 @@
 # Acceptance integration results
 
+## Local v1.0.0 candidate — 2026-12-16
+
+Native ARM64 server and client builds passed. All 28 server and 31 client APK
+versions/origin commits match the verified 0.3.0 source collection. The 74 tooling
+assertions, shell unit and release simulation suites, public-client checks and
+19 server smoke checks passed with zero failures. Smoke includes volume and bind
+storage and took 135.47 seconds through cleanup. This does not claim that v1.0.0
+GitHub publication/native AMD64 checks have already run.
+
+## Published v0.3.0 security review — 2026-12-16
+
+The published server passed 191 security-suite checks locally on native ARM64,
+with zero failures, skips or blocked checks. Public server/client transfers from
+the quick sheet and dated HIGH/CRITICAL scans also passed. Exact image digests,
+SBOM/provenance inspection, scope and remaining v1 gates are recorded in the
+[release review](../../docs/release.md#v1-readiness-review--2026-12-16).
+
 ## Shared public transfer client — 2026-12-16
 
 The public Alpine client has 31 locked APKs, OpenSSH 10.3p1 and rsync 3.5.2.
