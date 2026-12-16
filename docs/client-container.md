@@ -21,8 +21,9 @@ docker run --rm ssh-transferd-openssh-client:local rsync --version
 docker run --rm ssh-transferd-openssh-client:local cat /opt/openssh-client/packages.json
 ```
 
-The Alpine base image is pinned by multiarchitecture digest. Every fresh build
-runs `apk upgrade` for inherited packages, then installs the latest available
+The server and public client use Alpine 3.25.0, pinned to multiarchitecture digest
+`sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc`.
+Every fresh build runs `apk upgrade` for inherited packages, then installs the latest available
 OpenSSH client, rsync and su-exec from the selected stable Alpine branch. APK
 versions are not locked: security updates take priority over identical versions
 between builds or architectures. Installed versions, origins and licenses are
@@ -31,8 +32,14 @@ recorded in `/opt/openssh-client/packages.json`; tool versions are recorded too.
 Use `--no-cache` when rebuilding so Docker reruns package updates. An existing
 image or running container does not update itself: rebuild, test and publish a new
 image, then recreate the client from that image. Keep a published image by digest
-when an investigation needs the exact same userland. Advancing to another Alpine
-release remains an explicit change; this policy does not enable edge repositories.
+when an investigation needs the exact same userland.
+
+The pinned digest fixes the starting image, not the final Alpine patch version.
+`apk upgrade` can update `alpine-release`, so the resulting client may report
+**3.25.1** even though `FROM` still names **3.25.0**. It stays in the configured
+3.25 branch; moving to another branch or enabling edge is explicit. The same rule
+applies to the server and acceptance image. See
+[updates and Alpine versions](../README.md#changes-and-updates).
 
 There is no SSH server, listening port, Python, Perl, Bash, Docker CLI or embedded
 credential in this client. The additional native `su-exec` package drops privileges

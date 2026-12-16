@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.2 — 2026-12-16
+
+- Move server and public client bases to Alpine 3.25.0 at the maintainer-selected
+  multiarchitecture digest; acceptance inherits the updated client and keeps
+  installing current APK security updates at build time. Document that APK updates
+  can advance the installed Alpine patch version beyond the pinned starting image.
+
+- Isolate Docker configuration for manual full acceptance public-image builds,
+  preventing inherited Docker Hub credentials/helpers from breaking public pulls;
+  preserve separate GHCR authentication and cleanup after test failures.
+
 ## 1.0.1 — 2026-12-16
 
 - Remove APK version locks from the public and acceptance clients; upgrade inherited

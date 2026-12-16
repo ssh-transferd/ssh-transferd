@@ -3,7 +3,8 @@
 Run the same dedicated Linux test-client image on macOS and Linux, including the
 native AMD64 and ARM64 GitHub runners. Docker is the only host test dependency;
 host Perl, rsync, OpenSSH and Ubuntu packages are not used by this launcher.
-The Alpine server image and its runtime are unchanged.
+Server and client bases use Alpine 3.25.0; acceptance inherits the public client
+base. See the [client guide](../../docs/client-container.md) for the selected digest.
 
 ## Run locally
 

@@ -10,11 +10,11 @@ Use separate, root-owned operator configuration and a securely backed-up persist
 
 The runtime explicitly enables no shell, no forwarding, no PTY, no root login and no client-controlled SSH environment. The dispatcher compares exact command strings; there is no eval. Chroot files are root-owned and not remotely writable. Native `ro` flags are backed by a Docker `ro` mount. No upload-only modes, immutability, antivirus, quotas or mandatory per-file logging. A writable account can overwrite and delete files; use external snapshots if needed.
 
-Build floors for Alpine 3.24: OpenSSH `10.3_p1-r2`, rsync `3.5.2-r1`. These are minimum versions, not a guarantee of absence of vulnerabilities. Rebuild regularly, review the scan and test updates. References:
+Server build minimums on Alpine 3.25: OpenSSH `10.3_p1-r2`, rsync `3.5.2-r1`. These are minimum versions, not a guarantee of absence of vulnerabilities. Rebuild regularly, review the scan and test updates. References:
 
 - <https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/>
-- <https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/openssh-server>
-- <https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/rsync>
+- <https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/openssh-server>
+- <https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/rsync>
 - <https://man.openbsd.org/sshd_config>
 - <https://rsync.samba.org/ftp/rsync/rsyncd.conf.5.html>
 

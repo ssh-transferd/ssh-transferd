@@ -1,5 +1,53 @@
 # Acceptance integration results
 
+## Alpine 3.25 base update — 2026-12-16
+
+Server and public client bases now use the maintainer-selected Alpine 3.25.0 index
+`sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc`.
+Its manifest includes AMD64 and ARM64. The acceptance derivative inherits the
+public client. All four server/public-client no-cache builds passed. Current APK
+updates advance `/etc/alpine-release` to 3.25.1; the initial image remains pinned
+to the requested 3.25.0 digest. Tools observed: OpenSSH 10.6p2, rsync 3.5.2,
+OpenSSL 3.5.10 and test-only Perl 5.44.0, without raising standalone Perl requirements.
+
+ARM64 native validation passed: 94 tooling assertions, shell units, full shell
+integration (four authentication modes, SFTP/SCP/rsync, RO/isolation, interruption
+and resume, revocation/restart/host identity), public-client checks and transfers,
+and 19 smoke checks with volume/bind storage (zero FAIL/SKIP/BLOCKED). Smoke took
+136.64 seconds through cleanup. All four server/client scans reported zero
+HIGH/CRITICAL vulnerabilities on the review date.
+
+AMD64 emulated builds, 94 tooling assertions and public-client identity/tool checks
+passed. The emulated AMD64 public client also passed live SCP/SFTP/rsync
+interoperability against the native ARM64 server. Full AMD64 server integration
+failed before its first transfer, including when using a native ARM64 client. Retained server logs show:
+
+```text
+ssh_sandbox_child: prctl(PR_SET_SECCOMP): Invalid argument [preauth]
+```
+
+This failure was observed under local AMD64 emulation on an ARM64 Docker Desktop
+host; native AMD64 execution has not been verified for this base update. No seccomp
+profile, OpenSSH sandbox, capability or production restriction was weakened to
+make emulation pass. Run the existing native GitHub AMD64 matrix before publishing.
+
+## Manual workflow Docker Hub authentication — 2026-12-16
+
+Both supplied manual-full runs failed resolving the Alpine base before acceptance
+started: three jobs reported Docker Hub 401 invalid credentials and one reported
+429 too many failed login attempts. No transfer or security scenario ran in those
+jobs. The logs do not reveal the runner's credential values or establish why its
+authentication failed.
+
+The manual workflow now uses a job-specific empty Docker configuration for public
+pulls; GHCR credentials remain scoped separately inside the test client. Regression
+fixtures reproduced inherited auth/helper configuration before the fix. All 18 new
+assertions passed after isolation, covering local/published targets, test/build
+failure status, cleanup, unchanged inherited config and preserved test arguments.
+An anonymous Alpine manifest read with an isolated local config also succeeded.
+A native GitHub rerun is still needed; this does not prove that runner IP throttling
+or Docker Hub availability is resolved.
+
 ## Current APK updates without version locks — 2026-12-16
 
 The two supplied CI logs failed before tests on AMD64 because the requested

@@ -4,7 +4,7 @@
 
 A small Alpine-only container for SFTP, modern SCP and rsync daemon over SSH. Every account uses the same three protocols, the same data directory and one of two access modes (`rw` or `ro`). No interactive shell, no Python, no Perl, no Bash, no database, no separate rsync port.
 
-> v1.0.1 — current stable release. Supports SFTP, modern SCP and rsync daemon over SSH, with a shared OpenSSH/rsync client. See the [release evidence](docs/release.md#v1-readiness-review--2026-12-16), [security model and review](docs/security.md), and [support policy](SECURITY.md). GHCR image publication remains manual; a Git tag alone does not publish an image.
+> v1.0.2 — current stable release. Supports SFTP, modern SCP and rsync daemon over SSH, with a shared OpenSSH/rsync client. See the [release evidence](docs/release.md#v1-readiness-review--2026-12-16), [security model and review](docs/security.md), and [support policy](SECURITY.md). GHCR image publication remains manual; a Git tag alone does not publish an image.
 
 ## Quick start
 
@@ -122,11 +122,20 @@ An Ed25519 host key is generated on the first startup, or an existing valid Ed25
 
 ### Changes and updates
 
-Edit the mounted configuration, then `docker compose restart ssh-transferd` if only account keys or user definitions change and the required mounts already exist. For changes to mounts or secrets, use `docker compose up -d --force-recreate`. Restart terminates existing sessions. Removing a key prevents future authentication after the restart. For security upgrades use `docker compose build --pull --no-cache --no-cache` then `docker compose up -d --force-recreate`.
+Edit the mounted configuration, then `docker compose restart ssh-transferd` if only account keys or user definitions change and the required mounts already exist. For changes to mounts or secrets, use `docker compose up -d --force-recreate`. Restart terminates existing sessions. Removing a key prevents future authentication after the restart. For security upgrades use `docker compose build --pull --no-cache` then `docker compose up -d --force-recreate`.
+
+The pinned Alpine tag and digest identify the **starting image**, not the final
+installed package versions. Each fresh build runs `apk upgrade`, which can also
+update the `alpine-release` package: a build starting from `alpine:3.25.0@sha256:...`
+can therefore report **Alpine 3.25.1** inside the resulting container. This applies
+to the server, public client and acceptance client. Updates stay within the
+configured **3.25** repository branch; moving to 3.26 or enabling edge repositories
+requires an explicit configuration change. Existing images and running containers
+do not update themselves: rebuild and recreate them to apply updates.
 
 ## Design and security
 
-- Alpine 3.24, patched OpenSSH and rsync; build refuses versions older than the documented security floors.
+- Alpine 3.25.0 base pinned by digest, current OpenSSH and rsync packages; build refuses versions older than the documented security floors.
 - Root-owned per-user OpenSSH chroot; unprivileged transfer process; no password hashes, user authorization files or host private keys inside the chroot.
 - Strict literal command dispatcher selects external SFTP or rsync daemon; no evaluation of client commands; no PTY or forwarding.
 - Native read-only flags plus required Docker read-only mount for `ro` accounts.
