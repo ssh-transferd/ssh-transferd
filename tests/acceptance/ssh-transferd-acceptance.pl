@@ -41,7 +41,7 @@ GetOptions( 'local-image=s' => \$local_image, 'client=s' => \$client_mode, 'tag=
 if ($help) { print <<'HELP'; exit 0 ; }
 Usage: perl ssh-transferd-acceptance.pl [--tag TAG | TAG | --image REF]
   --local-image REF                  inspect local target only; never pull it
-  --client auto|native|docker         auto: Linux with OpenSSH <9/missing uses the locked Docker client
+  --client auto|native|docker         auto: Linux with OpenSSH <9/missing uses the Alpine Docker client
   --platform linux/arm64|linux/amd64   optional Docker platform
   --keep-on-failure                   retain server and test storage on failure
   --storage volume|bind               persistent fixture backend (default volume); MOUNT tests always cover both
@@ -69,7 +69,7 @@ Usage: perl ssh-transferd-acceptance.pl [--tag TAG | TAG | --image REF]
   --preflight-only                    only client and image checks
   --list-tests                        list selected IDs without executing tests
   --no-color                          accepted; terminal output is always plain text
-  Use tests/acceptance/run.sh for the locked Docker client on macOS and Linux
+  Use tests/acceptance/run.sh for the Alpine Docker client on macOS and Linux
 Default: ghcr.io/ssh-transferd/ssh-transferd:latest; always docker pull.
 Exit 0 = all executed tests pass; 1 = failure/blocked/cleanup/archive error; 2 = usage.
 Reports and logs retained in a unique private temporary directory.

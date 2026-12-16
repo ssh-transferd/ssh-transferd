@@ -64,7 +64,7 @@ rollback, or publication of a replacement release.
 See [acceptance tooling](../tests/acceptance/README.md). Run locally:
 
 ```sh
-docker build -t ssh-transferd:local .
+docker build --pull --no-cache -t ssh-transferd:local .
 tests/acceptance/run.sh --local-image ssh-transferd:local --suite smoke
 tests/acceptance/run.sh --tag 0.1.3 --suite smoke
 tests/acceptance/run.sh --local-image ssh-transferd:local --previous-image ghcr.io/ssh-transferd/ssh-transferd:0.1.3 --suite full --max-size-mib 256 --archive-log
@@ -96,16 +96,21 @@ still contain sensitive information. Retention is seven days. Compare a failed
 run with a successful run using the same inputs and revision. No retry or extra
 latency is introduced by this workflow option.
 
-## Locked test client
+## Shared Alpine test client
+
+Maintainer decision, 2026-12-16: current stable-Alpine security updates take
+priority over APK revision parity between architectures. Do not reintroduce APK
+version locks or downgrade one architecture to match another.
 
 All CI and release acceptance commands use the dedicated Alpine test client through
-`tests/acceptance/run.sh` or `client.sh`. The base image digests and complete APK
-lock are versioned in `tests/acceptance/client/`; native Ubuntu client installation
-and the advanced strace workflow have been removed. See the acceptance guide for
-rebuilding, package availability limits and Docker Desktop routing. The public
-OpenSSH/rsync image is built first from `clients/openssh-client/`; the test image
-derives from it and verifies all inherited package versions. The production
-server image never copies the client tools or tests.
+`tests/acceptance/run.sh` or `client.sh`. APK versions are not locked: fresh builds
+upgrade inherited packages and install current dependencies from the selected
+stable Alpine branch. The launchers and release builds bypass Docker build cache.
+Base image digests remain explicit, and actual inventories, tool versions and image
+IDs are recorded. See the acceptance guide for rebuilding and Docker Desktop routing.
+The public OpenSSH/rsync image is built first from `clients/openssh-client/`; the test
+image derives from it and can upgrade its inherited APKs. The production server
+image never copies the client tools or tests.
 
 ## Manual client release
 

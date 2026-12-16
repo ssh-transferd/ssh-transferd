@@ -195,7 +195,7 @@ Before finishing a task, check whether the implementation changed any documented
 
 # ssh-transferd repository instructions
 
-Perl rules apply to acceptance tooling only. The dedicated Alpine acceptance client has a version-locked userland; native standalone Perl compatibility must not be raised to 5.44. The server runtime remains Alpine and POSIX shell without Perl. A standalone acceptance script is intentional.
+Perl rules apply to acceptance tooling only. The dedicated Alpine acceptance client upgrades APK packages at build time and records the installed versions; do not reintroduce APK version locks. Native standalone Perl compatibility must not be raised to 5.44. The server runtime remains Alpine and POSIX shell without Perl. A standalone acceptance script is intentional.
 
 # Repository instructions
 

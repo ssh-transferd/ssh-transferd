@@ -35,7 +35,7 @@ jobs:
         with:
           ref: ${{ inputs.version }}
           path: candidate
-      - run: docker build --pull -t ssh-transferd:release-check candidate
+      - run: docker build --pull --no-cache -t ssh-transferd:release-check candidate
       - name: Normal acceptance on local candidate
         env:
           ACCEPTANCE_OUTPUT_DIR: ${{ runner.temp }}/acceptance
@@ -119,6 +119,7 @@ jobs:
           labels: |
             org.opencontainers.image.version=${{ steps.meta.outputs.version }}
             org.opencontainers.image.revision=${{ steps.meta.outputs.revision }}
+          no-cache: true
           sbom: true
           provenance: mode=max
       - name: Verify candidate, publish exact tag and promote eligible aliases

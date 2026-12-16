@@ -40,6 +40,7 @@ sub launch {
 }
 for my $os (qw(Linux Darwin)) {
   local $ENV{FIXTURE_OS} = $os ;
+  unlink "$tmp/calls" if -e "$tmp/calls" ;
   is( launch(), 17, "$os preserves Docker/test status" ) ;
   open my $f, '<', "$tmp/args" or die $! ; my @args = map { chomp ; $_ } <$f> ; close $f ;
   is( $args[3], $os eq 'Linux' ? 'host' : 'bridge', "$os network selection" ) ;
@@ -47,7 +48,9 @@ for my $os (qw(Linux Darwin)) {
   is_deeply( [ @args[ -3 .. -1 ] ], [ 'sha256:' . ( 'a' x 64 ), 'printf', 'argument with spaces' ], 'exact client ID and arguments preserved' ) ;
   open my $calls, '<', "$tmp/calls" or die $! ;
   my $log = do { local $/ ; <$calls>  } ; close $calls or die $! ;
-  like( $log, qr{clients/openssh-client},                                   'shared user client is built locally' ) ;
+  like( $log, qr{clients/openssh-client}, 'shared user client is built locally' ) ;
+  my $fresh = () = $log =~ /^build\n--no-cache\n/gm ;
+  is( $fresh, 2, 'both local client builds refresh APK layers' ) ;
   like( $log, qr{TRANSFER_CLIENT=ssh-transferd-openssh-client:acceptance-}, 'acceptance derives from the isolated local base' ) ;
 }
 {

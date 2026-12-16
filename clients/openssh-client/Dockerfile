@@ -5,13 +5,9 @@ LABEL org.opencontainers.image.title="ssh-transferd OpenSSH and rsync client" \
       org.opencontainers.image.source="https://github.com/ssh-transferd/ssh-transferd" \
       org.opencontainers.image.version="$VERSION" \
       org.opencontainers.image.revision="$REVISION"
-COPY packages.lock /opt/openssh-client/packages.lock
-RUN set -- $(cat /opt/openssh-client/packages.lock) \
-    && apk add --no-cache "$@" \
-    && apk query --installed --fields name,version --format default '*' \
-       | awk '/^Name: / {name=$2} /^Version: / {print name "=" $2}' | sort > /tmp/installed.lock \
-    && diff -u /opt/openssh-client/packages.lock /tmp/installed.lock \
-    && rm /tmp/installed.lock \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache openssh-client-default openssh-keygen rsync su-exec \
+    && mkdir -p /opt/openssh-client \
     && apk query --installed --fields name,version,license,origin,url --format json '*' \
        > /opt/openssh-client/packages.json \
     && { ssh -V; rsync --version; } > /opt/openssh-client/versions.txt 2>&1

@@ -37,8 +37,8 @@ jobs:
           path: candidate
       - name: Build native client and server candidates
         run: |
-          docker build -t ssh-transferd-openssh-client:local candidate/clients/openssh-client
-          docker build -t ssh-transferd:client-check candidate
+          docker build --pull --no-cache -t ssh-transferd-openssh-client:local candidate/clients/openssh-client
+          docker build --pull --no-cache -t ssh-transferd:client-check candidate
           TEST_CLIENT_IMAGE=ssh-transferd-openssh-client:local sh candidate/tests/client-image.sh
       - name: Validate native interoperability and shared test runtime
         env:
@@ -126,6 +126,7 @@ jobs:
           labels: |
             org.opencontainers.image.version=${{ steps.meta.outputs.version }}
             org.opencontainers.image.revision=${{ steps.meta.outputs.revision }}
+          no-cache: true
           sbom: true
           provenance: mode=max
       - name: Verify candidate, publish exact tag and promote eligible aliases
@@ -165,7 +166,7 @@ jobs:
         run: |
           docker pull "$TEST_CLIENT_IMAGE"
           sh tests/client-image.sh
-          docker build -t "$TEST_IMAGE" .
+          docker build --pull --no-cache -t "$TEST_IMAGE" .
           tests/acceptance/client.sh sh tests/client-transfer.sh
           tests/acceptance/run.sh --local-image "$TEST_IMAGE" --suite smoke
       - uses: actions/upload-artifact@v7

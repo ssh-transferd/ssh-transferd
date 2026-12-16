@@ -1,5 +1,5 @@
 #!/bin/sh
-# Same locked client on macOS and Linux; Docker socket access is privileged.
+# Shared Alpine client on macOS and Linux; Docker socket access is privileged.
 set -eu
 repo=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd -P)
 output=${ACCEPTANCE_OUTPUT_DIR:-$repo/.acceptance-runs}
@@ -22,14 +22,14 @@ local_transfer=''
 if [ -z "$transfer" ]; then
     transfer=ssh-transferd-openssh-client:acceptance-$(basename "$run")
     local_transfer=$transfer
-    docker build --iidfile "$run/transfer-image.id" -t "$transfer" "$repo/clients/openssh-client"
+    docker build --no-cache --iidfile "$run/transfer-image.id" -t "$transfer" "$repo/clients/openssh-client"
 else
     printf '%s\n' "$transfer" | grep -Eq '^ghcr\.io/ssh-transferd/openssh-client@sha256:[a-f0-9]{64}$' || { echo 'An immutable project client digest is required' >&2; exit 2; }
     docker pull "$transfer"
     docker image inspect --format '{{.Id}}' "$transfer" > "$run/transfer-image.id"
 fi
 trap '[ -z "$local_transfer" ] || docker image rm "$local_transfer" >/dev/null 2>&1 || :' EXIT
-docker build --build-arg "TRANSFER_CLIENT=$transfer" --iidfile "$run/client-image.id" -t ssh-transferd-acceptance:client "$repo/tests/acceptance/client"
+docker build --no-cache --build-arg "TRANSFER_CLIENT=$transfer" --iidfile "$run/client-image.id" -t ssh-transferd-acceptance:client "$repo/tests/acceptance/client"
 [ -z "$local_transfer" ] || docker image rm "$local_transfer" >/dev/null
 trap - EXIT
 image=$(cat "$run/client-image.id")

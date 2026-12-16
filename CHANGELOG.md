@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2026-12-16
+
+- Remove APK version locks from the public and acceptance clients; upgrade inherited
+  packages and install current stable-Alpine dependencies on each fresh build.
+- Bypass Docker build cache in client launchers and CI/release builds, while
+  retaining actual package inventories, tool versions and exact image identifiers.
+
 ## 1.0.0 — 2026-12-16
 
 - Establish the first stable release with the existing SFTP, modern SCP and rsync

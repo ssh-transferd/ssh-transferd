@@ -1,6 +1,6 @@
 # ssh-transferd — Acceptance tests v12
 
-> Historical V12 reference. For the current locked Docker client and commands,
+> Historical V12 reference. For the current Alpine Docker client and commands,
 > use [the acceptance guide](README.md). Embedded Debian launcher descriptions
 > below document the original version and are not the current CI implementation.
 

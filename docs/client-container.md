@@ -15,17 +15,24 @@ image platforms are Linux AMD64 and ARM64. This is a project-built image based o
 From the repository root:
 
 ```sh
-docker build -t ssh-transferd-openssh-client:local clients/openssh-client
+docker build --pull --no-cache -t ssh-transferd-openssh-client:local clients/openssh-client
 docker run --rm ssh-transferd-openssh-client:local ssh -V
 docker run --rm ssh-transferd-openssh-client:local rsync --version
 docker run --rm ssh-transferd-openssh-client:local cat /opt/openssh-client/packages.json
 ```
 
-The base image is pinned by multiarchitecture digest, and `packages.lock` pins the
-complete installed inventory. Builds verify that inventory rather than silently
-choosing different versions. Updating unavailable packages requires a deliberate
-lock update, review and tests. Current transfer versions are OpenSSH 10.3p1 and
-rsync 3.5.2. Package origins, licenses and versions are recorded in the image.
+The Alpine base image is pinned by multiarchitecture digest. Every fresh build
+runs `apk upgrade` for inherited packages, then installs the latest available
+OpenSSH client, rsync and su-exec from the selected stable Alpine branch. APK
+versions are not locked: security updates take priority over identical versions
+between builds or architectures. Installed versions, origins and licenses are
+recorded in `/opt/openssh-client/packages.json`; tool versions are recorded too.
+
+Use `--no-cache` when rebuilding so Docker reruns package updates. An existing
+image or running container does not update itself: rebuild, test and publish a new
+image, then recreate the client from that image. Keep a published image by digest
+when an investigation needs the exact same userland. Advancing to another Alpine
+release remains an explicit change; this policy does not enable edge repositories.
 
 There is no SSH server, listening port, Python, Perl, Bash, Docker CLI or embedded
 credential in this client. The additional native `su-exec` package drops privileges
@@ -125,23 +132,22 @@ substitute for compliant source distribution. See [NOTICE](../NOTICE.md) and
 
 ## Shared test runtime
 
-The acceptance image now derives from this same transfer image and adds only its
-test dependencies: Perl, OpenSSL, Docker CLI/Buildx and diagnostic tools. It verifies
-both its complete package lock and every inherited runtime package/version. Its
-inventory contains 62 packages; the public runtime contains 31. The server image
-never copies either client image or their tooling.
+The acceptance image derives from this same transfer image and adds its test
+dependencies: Perl, OpenSSL, Docker CLI/Buildx and diagnostic tools. It also upgrades
+APKs and records its actual inventory in `/opt/acceptance-client/packages.json`.
+The server image never copies either client image or their tooling.
 
 Ordinary launchers build the public base locally under an isolated temporary tag,
-record its image ID and build the acceptance derivative before testing. The
-runtime package identity is checked before installing the test-only SSH routing
-shim. The launcher removes its temporary tag and executes the derivative by ID.
-CI builds unmerged source locally; it does not depend on a public release existing.
+record its image ID and build the acceptance derivative without Docker build cache.
+The launcher removes its temporary tag and executes the derivative by ID. CI builds
+unmerged source locally; it does not depend on a public release existing.
 
 For an already published client, set `ACCEPTANCE_TRANSFER_IMAGE` to its full
 `ghcr.io/ssh-transferd/openssh-client@sha256:...` reference. The launcher rejects
 moving tags in this override, pulls the selected digest and records its image ID.
-Normal acceptance still targets a separately selected server image. The shared
-base prevents transfer-version drift; it does not make the user client require a
+Normal acceptance still targets a separately selected server image. The selected published base remains immutable, while the test derivative can
+upgrade inherited APKs to currently available revisions. Compare the recorded
+inventories when diagnosing differences. The user client does not require a
 Docker socket or Perl. Docker socket access is required only by test tooling.
 
 The macOS routing shim and rsync diagnostic-signal workaround remain test behavior.

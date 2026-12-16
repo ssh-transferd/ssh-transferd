@@ -1,4 +1,4 @@
-# Acceptance tests with a locked client
+# Acceptance tests with an Alpine client
 
 Run the same dedicated Linux test-client image on macOS and Linux, including the
 native AMD64 and ARM64 GitHub runners. Docker is the only host test dependency;
@@ -45,30 +45,23 @@ to the new repository launcher; the old embedded Debian client build is removed.
 
 ## Versions and reproducibility
 
-The [user-facing Docker client](../../docs/client-container.md) is now the shared
-base for the acceptance image. The launcher builds it locally before the test
-derivative and records both image IDs. The derivative verifies every inherited
-package/version as well as its own complete 62-package lock.
+The [user-facing Docker client](../../docs/client-container.md) is the shared base
+for the acceptance image. The launcher rebuilds both local images without Docker
+build cache and records their IDs. Both Dockerfiles upgrade all inherited APKs
+and install their required packages from the selected stable Alpine branch.
+There are no APK version locks; security updates take priority over matching
+versions between builds and architectures.
 
-The public client pins Alpine by multiarchitecture digest and its complete runtime
-inventory in `clients/openssh-client/packages.lock`. The acceptance Dockerfile pins
-the additional Docker CLI image by digest. `client/packages.lock` pins every
-installed APK, including transitive
-libraries and the base packages. Current client tools are rsync 3.5.2, OpenSSH
-10.3p1, Perl 5.42.3, OpenSSL 3.5.10 and Docker CLI 27.5.1 / Buildx 0.20.1.
-A build verifies the complete installed package inventory against the lock.
-
-Package changes require a deliberate lock update, review and tests on both
-architectures. If an old APK is removed from Alpine's repositories, a fresh build
-fails instead of silently choosing a newer tool. Keep the built image by digest
-for long-term reuse; the public client has a separate manual publication workflow.
-The test derivative is built locally and is not published. A lock
-plus pinned base does not guarantee byte-for-byte identical build timestamps or
-continued upstream availability of old packages.
+The public Alpine base and additional Docker CLI image remain pinned by digest.
+Installed package versions, origins and licenses are recorded in each image's
+`packages.json` under `/opt/openssh-client/` and `/opt/acceptance-client/`. Reports
+also record actual transfer tool versions and image IDs. Keep built images by
+digest for exact-userland reproduction; rebuilding later may select newer packages.
+The test derivative is built locally and is not published.
 
 Docker, the host kernel, CPU architecture and scheduling still belong to the host;
 containerization fixes the client userland, not those external factors. Linux uses
-host networking. macOS uses the identical client image with an SSH routing shim
+host networking. macOS uses the same Alpine client design with an SSH routing shim
 through `host.docker.internal`; server host-key verification is preserved, including
 for SFTP/SCP. The server remains bound to loopback. Native Linux parity is validated
 by CI rather than claimed from macOS-only results.

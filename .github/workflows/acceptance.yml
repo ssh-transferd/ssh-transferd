@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
-      - name: Full acceptance with locked client
+      - name: Full acceptance with Alpine client
         env:
           IMAGE: ${{ inputs.image }}
           STORAGE: ${{ inputs.storage }}
@@ -42,7 +42,7 @@ jobs:
           ACCEPTANCE_OUTPUT_DIR: ${{ runner.temp }}/acceptance
         run: |
           if [ "$IMAGE" = local ]; then
-            docker build --pull -t ssh-transferd:acceptance .
+            docker build --pull --no-cache -t ssh-transferd:acceptance .
             set -- --local-image ssh-transferd:acceptance
           else
             set -- --image "$IMAGE"

@@ -4,7 +4,7 @@
 
 A small Alpine-only container for SFTP, modern SCP and rsync daemon over SSH. Every account uses the same three protocols, the same data directory and one of two access modes (`rw` or `ro`). No interactive shell, no Python, no Perl, no Bash, no database, no separate rsync port.
 
-> v1.0.0 — first stable release. Supports SFTP, modern SCP and rsync daemon over SSH, with a shared OpenSSH/rsync client. See the [release evidence](docs/release.md#v1-readiness-review--2026-12-16), [security model and review](docs/security.md), and [support policy](SECURITY.md). GHCR image publication remains manual; a Git tag alone does not publish an image.
+> v1.0.1 — current stable release. Supports SFTP, modern SCP and rsync daemon over SSH, with a shared OpenSSH/rsync client. See the [release evidence](docs/release.md#v1-readiness-review--2026-12-16), [security model and review](docs/security.md), and [support policy](SECURITY.md). GHCR image publication remains manual; a Git tag alone does not publish an image.
 
 ## Quick start
 
@@ -34,7 +34,7 @@ Requirements: Docker Engine or Docker Desktop with Compose v2; a modern OpenSSH 
 3. Build and start:
 
    ```sh
-   docker compose build --pull
+   docker compose build --pull --no-cache
    docker compose up -d
    docker compose logs -f ssh-transferd
    ```
@@ -122,7 +122,7 @@ An Ed25519 host key is generated on the first startup, or an existing valid Ed25
 
 ### Changes and updates
 
-Edit the mounted configuration, then `docker compose restart ssh-transferd` if only account keys or user definitions change and the required mounts already exist. For changes to mounts or secrets, use `docker compose up -d --force-recreate`. Restart terminates existing sessions. Removing a key prevents future authentication after the restart. For security upgrades use `docker compose build --pull --no-cache` then `docker compose up -d --force-recreate`.
+Edit the mounted configuration, then `docker compose restart ssh-transferd` if only account keys or user definitions change and the required mounts already exist. For changes to mounts or secrets, use `docker compose up -d --force-recreate`. Restart terminates existing sessions. Removing a key prevents future authentication after the restart. For security upgrades use `docker compose build --pull --no-cache --no-cache` then `docker compose up -d --force-recreate`.
 
 ## Design and security
 
@@ -180,7 +180,7 @@ The Docker-based [acceptance harness](tests/acceptance/README.md) tests publishe
 images or a locally built image without pulling that target:
 
 ```sh
-docker build -t ssh-transferd:local .
+docker build --pull --no-cache -t ssh-transferd:local .
 tests/acceptance/run.sh --local-image ssh-transferd:local --suite smoke
 tests/acceptance/run.sh --tag 0.1.3 --suite smoke
 ```
@@ -188,8 +188,10 @@ tests/acceptance/run.sh --tag 0.1.3 --suite smoke
 It supports smoke/normal/security/stress/full suites, filters, volume/bind storage,
 optional migration from a published image, and Markdown/JSON/JUnit reports and
 sanitized diagnostic archives. The same dedicated Alpine client image runs locally on macOS/Linux and on GitHub,
-with base images pinned by digest and every APK version locked. It uses rsync 3.5.2
-and OpenSSH 10.3p1 rather than Ubuntu's client packages. The client shares the host
+with base images pinned by digest and APKs upgraded to the latest available
+versions in the selected stable Alpine branch on each fresh build. The launcher
+bypasses Docker build cache; actual tool/package versions and image IDs are recorded.
+The client shares the host
 Docker socket and therefore has powerful host access;
 run trusted tooling in a dedicated directory. Perl and the client image are test
 requirements only and are excluded from the Alpine server image.

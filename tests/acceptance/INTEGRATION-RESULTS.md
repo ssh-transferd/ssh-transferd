@@ -1,5 +1,29 @@
 # Acceptance integration results
 
+## Current APK updates without version locks — 2026-12-16
+
+The two supplied CI logs failed before tests on AMD64 because the requested
+BusyBox r32 revision was absent from its current APK index. A no-cache local
+AMD64 build reproduced the solver failure. The inspected indexes offered
+BusyBox 1.37.0-r34 on x86_64 and r32 on aarch64. The r31 shown in the solver error
+was the preinstalled base package, not the current repository revision.
+
+At the maintainer's request, both APK lock files were removed. Both client images
+now upgrade inherited APKs and install current dependencies. Launcher and release
+builds bypass Docker build cache; actual inventories/tool versions remain recorded.
+A regression test failed before the launcher change and now verifies fresh APK
+layers for both builds on macOS and Linux.
+
+No-cache public-client and acceptance-image builds passed on ARM64 natively and
+AMD64 under emulation. The 76 tooling assertions and shell unit tests passed on
+both; release simulations passed in the AMD64 derivative. Both public clients
+passed identity/home/argv/stdin checks and live SCP/SFTP/rsync interoperability,
+shared-key access, output ownership and RO refusal against the local server.
+Trivy found zero HIGH/CRITICAL vulnerabilities in either public client on this date.
+Perltidy, perlcritic, Markdown lint and actionlint passed (with the existing
+concurrency.queue compatibility exception). This does not claim a new native
+GitHub AMD64 run or a fresh full/security acceptance suite.
+
 ## Local v1.0.0 candidate — 2026-12-16
 
 Native ARM64 server and client builds passed. All 28 server and 31 client APK
