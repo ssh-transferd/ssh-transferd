@@ -4,7 +4,7 @@
 
 A small Alpine-only container for SFTP, modern SCP and rsync daemon over SSH. Every account uses the same three protocols, the same data directory and one of two access modes (`rw` or `ro`). No interactive shell, no Python, no Perl, no Bash, no database, no separate rsync port.
 
-> v0.2.6 — development release. Adds local and published image acceptance tooling and a SemVer-aware manual GHCR publication workflow. See tests/acceptance/INTEGRATION-RESULTS.md for validation results. Native CI validation and an independent security review remain required before public Internet exposure.
+> v0.2.7 — development release. Adds local and published image acceptance tooling and a SemVer-aware manual GHCR publication workflow. See tests/acceptance/INTEGRATION-RESULTS.md for validation results. Native CI validation and an independent security review remain required before public Internet exposure.
 
 ## Quick start
 
@@ -160,19 +160,20 @@ Exact versions are immutable. Stable releases advance eligible `major.minor` and
 regression. Images target Linux AMD64 and ARM64. Publication is manually approved;
 see the [release process](docs/release.md).
 
-The standalone Perl [acceptance harness](tests/acceptance/README.md) tests published
+The Docker-based [acceptance harness](tests/acceptance/README.md) tests published
 images or a locally built image without pulling that target:
 
 ```sh
 docker build -t ssh-transferd:local .
-perl tests/acceptance/ssh-transferd-acceptance.pl --local-image ssh-transferd:local --suite smoke
-perl tests/acceptance/ssh-transferd-acceptance.pl --tag 0.1.3 --suite smoke
+tests/acceptance/run.sh --local-image ssh-transferd:local --suite smoke
+tests/acceptance/run.sh --tag 0.1.3 --suite smoke
 ```
 
 It supports smoke/normal/security/stress/full suites, filters, volume/bind storage,
 optional migration from a published image, and Markdown/JSON/JUnit reports and
-sanitized diagnostic archives. On Linux, automatic client selection can use a
-separate Debian 12 client container when native OpenSSH is too old or unavailable.
-That client shares the host Docker socket and therefore has powerful host access;
+sanitized diagnostic archives. The same dedicated Alpine client image runs locally on macOS/Linux and on GitHub,
+with base images pinned by digest and every APK version locked. It uses rsync 3.5.2
+and OpenSSH 10.3p1 rather than Ubuntu's client packages. The client shares the host
+Docker socket and therefore has powerful host access;
 run trusted tooling in a dedicated directory. Perl and the client image are test
 requirements only and are excluded from the Alpine server image.

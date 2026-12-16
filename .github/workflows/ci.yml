@@ -13,45 +13,45 @@ jobs:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
+    env:
+      ACCEPTANCE_OUTPUT_DIR: ${{ github.workspace }}/.acceptance-runs
     steps:
       - uses: actions/checkout@v7
-      - name: Install client tools
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
-      - name: Unit tests
-        run: ./tests/unit.sh
-      - name: Perl tooling and release policy tests
+      - name: Unit and release policy tests with locked client
         run: |
-          perl -c tests/acceptance/ssh-transferd-acceptance.pl
-          prove tests/acceptance/t
-          sh tests/release/policy.sh
-          sh tests/release/transport.sh
-          sh tests/release/index.sh
-          sh tests/release/promotion.sh
+          tests/acceptance/client.sh sh -ec '
+            ./tests/unit.sh
+            perl -c tests/acceptance/ssh-transferd-acceptance.pl
+            prove tests/acceptance/t
+            sh tests/release/policy.sh
+            sh tests/release/transport.sh
+            sh tests/release/index.sh
+            sh tests/release/promotion.sh
+          '
       - name: Build candidate
-
         run: docker build --pull -t ssh-transferd:ci .
-      - name: End-to-end tests
+      - name: End-to-end tests with locked client
         env:
           TEST_IMAGE: ssh-transferd:ci
-        run: ./tests/integration.sh
-      - name: Acceptance smoke on existing local build
-        run: |
-          mkdir -p "$RUNNER_TEMP/acceptance"
-          perl tests/acceptance/ssh-transferd-acceptance.pl --local-image ssh-transferd:ci --suite smoke --output-dir "$RUNNER_TEMP/acceptance"
+        run: tests/acceptance/client.sh sh tests/integration.sh
+      - name: Acceptance smoke with locked client
+        run: tests/acceptance/run.sh --local-image ssh-transferd:ci --suite smoke
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: acceptance-${{ matrix.runner }}
           path: |
-            ${{ runner.temp }}/acceptance/**/results.json
-            ${{ runner.temp }}/acceptance/**/results.md
-            ${{ runner.temp }}/acceptance/**/junit.xml
-            ${{ runner.temp }}/acceptance/**/logs/*.refusal.json
-            ${{ runner.temp }}/acceptance/**/logs/RO-*.failure.server.log
-            ${{ runner.temp }}/acceptance/**/logs/MOUNT-*.failure.server.log
+            .acceptance-runs/**/results.json
+            .acceptance-runs/**/results.md
+            .acceptance-runs/**/junit.xml
+            .acceptance-runs/**/client-image.id
+            .acceptance-runs/**/client-versions.txt
+            .acceptance-runs/**/logs/*.refusal.json
+            .acceptance-runs/**/logs/RO-*.failure.server.log
+            .acceptance-runs/**/logs/MOUNT-*.failure.server.log
+          include-hidden-files: true
           retention-days: 7
       - name: Vulnerability scan
-
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ssh-transferd:ci

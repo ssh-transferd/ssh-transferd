@@ -1,7 +1,7 @@
 services:
   ssh-transferd:
     build: .
-    image: ssh-transferd:0.2.6
+    image: ssh-transferd:0.2.7
     restart: unless-stopped
     ports:
       - "${SSH_BIND:-127.0.0.1}:${SSH_PORT:-2222}:22"

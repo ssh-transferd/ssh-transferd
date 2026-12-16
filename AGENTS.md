@@ -195,7 +195,7 @@ Before finishing a task, check whether the implementation changed any documented
 
 # ssh-transferd repository instructions
 
-Perl rules apply to acceptance tooling only. The Debian 12 acceptance client remains supported; do not require Perl 5.44. The server runtime remains Alpine and POSIX shell without Perl. A standalone acceptance script is intentional.
+Perl rules apply to acceptance tooling only. The dedicated Alpine acceptance client has a version-locked userland; native standalone Perl compatibility must not be raised to 5.44. The server runtime remains Alpine and POSIX shell without Perl. A standalone acceptance script is intentional.
 
 # Repository instructions
 

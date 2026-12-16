@@ -21,8 +21,8 @@ use Time::HiRes qw(clock_gettime CLOCK_MONOTONIC) ;
 my $started_mono = clock_gettime(CLOCK_MONOTONIC) ;
 my @launch_args  = @ARGV ;
 my $client_mode  = "auto" ;
-my $client_image = "ssh-transferd-acceptance:debian12" ;
-my $repo         = 'ghcr.io/ssh-transferd/ssh-transferd' ;
+
+my $repo = 'ghcr.io/ssh-transferd/ssh-transferd' ;
 my ( $local_image, $tag, $image, $platform, $keep, $timeout, $pull_timeout, $large_mib, $help, $openssl, $rsync, $previous, $max_size ) ;
 ( $timeout, $pull_timeout, $large_mib ) = ( 90, 900, 8 ) ;
 my $resume_at_percent = 10 ;
@@ -41,7 +41,7 @@ GetOptions( 'local-image=s' => \$local_image, 'client=s' => \$client_mode, 'tag=
 if ($help) { print <<'HELP'; exit 0 ; }
 Usage: perl ssh-transferd-acceptance.pl [--tag TAG | TAG | --image REF]
   --local-image REF                  inspect local target only; never pull it
-  --client auto|native|docker         auto: Linux with OpenSSH <9/missing uses Debian 12 client
+  --client auto|native|docker         auto: Linux with OpenSSH <9/missing uses the locked Docker client
   --platform linux/arm64|linux/amd64   optional Docker platform
   --keep-on-failure                   retain server and test storage on failure
   --storage volume|bind               persistent fixture backend (default volume); MOUNT tests always cover both
@@ -69,7 +69,7 @@ Usage: perl ssh-transferd-acceptance.pl [--tag TAG | TAG | --image REF]
   --preflight-only                    only client and image checks
   --list-tests                        list selected IDs without executing tests
   --no-color                          accepted; terminal output is always plain text
-  V12: integrated Linux Docker client and monotonic elapsed time; same test catalog
+  Use tests/acceptance/run.sh for the locked Docker client on macOS and Linux
 Default: ghcr.io/ssh-transferd/ssh-transferd:latest; always docker pull.
 Exit 0 = all executed tests pass; 1 = failure/blocked/cleanup/archive error; 2 = usage.
 Reports and logs retained in a unique private temporary directory.
@@ -108,11 +108,6 @@ sub launcher_capture {
   local $/ ; my $out = <$fh> // '' ; close $fh ; return ( $?, $out ) ;
 }
 
-sub within_workdir {
-  my ( $path, $base ) = @_ ; my $abs = abs_path($path) ;
-  return defined($abs) && ( $abs eq $base || index( $abs, "$base/" ) == 0 ) ? $abs : undef ;
-}
-
 sub duration_text {
   my $cs = int( ( $_[0] // 0 ) * 100 + .5 ) ; $cs = 0 if $cs < 0 ;
   return sprintf( '%02d:%02d:%02d.%02d', int( $cs / 360000 ), int( $cs / 6000 ) % 60, int( $cs / 100 ) % 60, $cs % 100 ) ;
@@ -121,7 +116,7 @@ my $selected_client = 'native' ;
 
 # --list-tests and --help are offline operations, even when Docker is requested.
 if ( !$list_tests && $client_mode ne 'native' ) {
-  if    ( $client_mode eq 'docker' ) { launcher_error('--client docker is supported on Linux only') unless $^O eq 'linux' ; $selected_client = 'docker' ; }
+  if    ( $client_mode eq 'docker' ) { $selected_client = 'docker' ; }
   elsif ( $^O eq 'linux' ) {
     my ( $rc, $v ) = launcher_capture( 'ssh', '-V' ) ;
     $selected_client = 'docker' if $rc || $v !~ /OpenSSH_(\d+)/ || $1 < 9 ;
@@ -129,58 +124,12 @@ if ( !$list_tests && $client_mode ne 'native' ) {
 }
 if ( $selected_client eq 'docker' ) {
   launcher_error('custom --openssl/--rsync paths require --client native') if defined($openssl) || defined($rsync) ;
-  launcher_error('run from a dedicated working directory, not /')          if $launch_dir eq '/' ;
-  my $workdir = abs_path($launch_dir) ; my $script = abs_path($0) ;
-  launcher_error('cannot resolve script or working directory') unless defined($script) && -f $script && defined($workdir) ;
-  launcher_error('comma or newline in a mounted path') if grep {/[,\r\n]/} ( $workdir, $script ) ;
-  my $socket = '/var/run/docker.sock' ;
-  launcher_error('local rootful Docker socket /var/run/docker.sock required') unless -S $socket ;
-  my $endpoint ;
-  if ( defined( $ENV{DOCKER_HOST} ) && length( $ENV{DOCKER_HOST} ) && !( defined( $ENV{DOCKER_CONTEXT} ) && length( $ENV{DOCKER_CONTEXT} ) ) ) { $endpoint = $ENV{DOCKER_HOST} ; }
-  else { my ( $rc, $out ) = launcher_capture( 'docker', 'context', 'inspect', '--format', '{{.Endpoints.docker.Host}}' ) ; launcher_error("cannot inspect Docker context: $out") if $rc ; $endpoint = $out ; $endpoint =~ s/\s+$// ; }
-  launcher_error("local Docker context required (got $endpoint)") unless $endpoint eq 'unix:///var/run/docker.sock' || $endpoint eq 'unix:///run/docker.sock' ;
-  if ( !defined $output_dir ) { $output_dir = "$workdir/runs" ; if ( !-e $output_dir ) { mkdir( $output_dir, 0700 ) or launcher_error("mkdir $output_dir: $!") ; } }
-  my $outdir = within_workdir( $output_dir, $workdir ) ;
-  launcher_error('--output-dir must be an existing directory inside the working directory in Docker client mode') unless defined($outdir) && -d $outdir ;
-  if ( defined $failed_from ) { launcher_error('--failed-from must be inside the working directory in Docker client mode') unless defined( within_workdir( $failed_from, $workdir ) ) ; }
-  print "Client: Docker (Linux host; Debian 12 tools, OpenSSH 9+)\n" ;
-  print "Client image: $client_image\n" ;
-  my ( $rc, $version ) = launcher_capture( 'docker', 'version', '--format', '{{.Server.Version}}' ) ; launcher_error("Docker daemon unavailable: $version") if $rc ;
-  my ( $inspect, $detail ) = launcher_capture( 'docker', 'image', 'inspect', $client_image, '--format', '{{.Id}}' ) ;
-
-  if ($inspect) {
-    print "Building missing client image (first launch only)...\n" ;
-    my $ctx = tempdir( 'ssh-transferd-client-build-XXXXXXXX', TMPDIR => 1, CLEANUP => 0 ) ;
-    my $df  = File::Spec->catfile( $ctx, 'Dockerfile' ) ;
-    open my $fh, '>', $df or launcher_error("write $df: $!") ; print {$fh} <<'DOCKERFILE';
-FROM docker:26.1.3-cli AS dockercli
-FROM debian:bookworm-slim
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends perl openssh-client openssl rsync tar gzip coreutils ca-certificates && rm -rf /var/lib/apt/lists/*
-COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker
-COPY --from=dockercli /usr/local/libexec/docker/cli-plugins/docker-buildx /usr/local/libexec/docker/cli-plugins/docker-buildx
-ENTRYPOINT ["perl"]
-DOCKERFILE
-    close $fh or launcher_error("close $df: $!") ;
-    my $status = system( 'docker', 'build', '--pull', '-t', $client_image, $ctx ) ; remove_tree($ctx) ;
-    if ( $status != 0 ) { warn "Client image build failed (status $status)\n" ; exit 1 ; }
-  }
-
-  # Preserve original argument syntax (including positional tag and --); append
-  # authoritative overrides before a literal end-of-options marker.
-  my @inner = @launch_args ; my $end = 0 ; $end++ while $end < @inner && $inner[$end] ne '--' ;
-  splice @inner, $end, 0, '--client', 'native', '--output-dir', $outdir ;
-  print "Client setup elapsed: " . duration_text( clock_gettime(CLOCK_MONOTONIC) - $started_mono ) . " (before test container launch)\n" ;
-  print "WARNING: Docker socket access grants high privileges on the host.\n" ;
-  exec 'docker', 'run', '--rm', '--network', 'host',
-    '--mount',      "type=bind,src=$socket,dst=$socket",
-    '--mount',      "type=bind,src=$workdir,dst=$workdir",
-    '--mount',      "type=bind,src=$script,dst=/opt/ssh-transferd-acceptance.pl,readonly",
-    '--workdir',    $workdir, '--env', "SSH_TRANSFERD_ACCEPTANCE_CLIENT_IMAGE=$client_image",
-    '--entrypoint', 'perl', $client_image, '/opt/ssh-transferd-acceptance.pl', @inner
-    or launcher_error("cannot execute docker run: $!") ;
+  my $launcher = File::Spec->catfile( dirname( abs_path($0) ), 'run.sh' ) ;
+  launcher_error('Docker client requires the repository run.sh launcher') unless -x $launcher ;
+  exec $launcher, @launch_args or launcher_error("cannot execute client launcher: $!") ;
 }
-my $source_revision ;
-{
+my $source_revision = $ENV{SSH_TRANSFERD_SOURCE_REVISION} ;
+unless ( defined($source_revision) && $source_revision =~ /^[a-f0-9]{40,64}$/ ) {
   my ( $rc, $revision ) = launcher_capture( 'git', '-C', dirname( abs_path($0) ), 'rev-parse', 'HEAD' ) ;
   $source_revision = $revision if !$rc && $revision =~ /^[a-f0-9]{40,64}\s*$/ ;
   chomp $source_revision if defined $source_revision ;
@@ -957,8 +906,10 @@ sub mount_owner_policy {
 
 sub mount_owner_probe {
   my ( $a, $kind ) = @_ ; my $uid = $users{krw}{uid} ; my $dir = '/jails/' . user('krw') . '/data' ;
-  my $desktop = 0 ; my $os = 'not queried (non-macOS or non-bind)' ;
-  if ( $kind eq 'bind' && $^O eq 'darwin' ) {
+
+  # A containerized client is Linux even when its daemon is Docker Desktop.
+  my $desktop = 0 ; my $os = 'not queried (non-bind)' ;
+  if ( $kind eq 'bind' ) {
     $os      = docker( 'info', '--format', '{{.OperatingSystem}}' ) ; $os =~ s/\s+$// ;
     $desktop = $os                                                        =~ /Docker Desktop/i ? 1 : 0 ;
   }

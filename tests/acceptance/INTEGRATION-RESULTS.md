@@ -1,5 +1,53 @@
 # Acceptance integration results
 
+## Locked client validation — 2026-12-16
+
+Advanced strace workflow inputs, support script and its tests are removed. A
+separate Alpine client image is now built from two pinned multiarchitecture base
+digests and a complete 61-package APK lock. ARM64 and AMD64 builds both verified
+their installed inventory against the same lock. Tools include rsync 3.5.2,
+OpenSSH 10.3p1, Perl 5.42.3, OpenSSL 3.5.10 and Docker CLI 27.5.1.
+
+Executed on Apple Silicon through the new Docker launcher:
+
+- 59 quick assertions passed inside the locked client; the original V12 selection
+  fixtures still pass. New launcher tests cover macOS/Linux routing, exact client
+  image IDs, read-only source mounts, arguments, status propagation and rejection
+  of remote Docker endpoints.
+- Unit shell tests and all four release-policy/registry simulation scripts passed
+  inside that same client. A real container returning status 17 was propagated as 17.
+- Targeted RO-05-concurrent recipe: six entries passed, including prerequisites
+  and cleanup, in 8.32 seconds.
+- Smoke: 19 PASS, zero FAIL/SKIP/BLOCKED, in 134.62 seconds; both MOUNT backends
+  passed. Its opt-in debug archive was generated in the output directory.
+- Existing full Docker/OpenSSH/SFTP/SCP/rsync integration script passed using the
+  locked client against the local server image.
+- Perl syntax, default perlcritic, shell syntax, diff checks and actionlint passed
+  (the pre-existing actionlint exception for `concurrency.queue` remains required).
+- The new Perl launcher test was run with Devel::Cover (98.5% statement coverage
+  for that test file); this does not measure shell launcher or live-test coverage.
+  Markdown formatting was applied; markdownlint still reports MD013 long-line
+  findings in literal examples and inherited prose, without other rule failures.
+
+The first containerized smoke exposed the old client-OS-based Desktop detection.
+It failed closed on the existing ownership calibration. Detection now queries the
+daemon for bind tests regardless of the client's OS. The independent account-created
+0600 witness and all account/observer permission checks are preserved; the rerun
+passed. Server scripts and its Dockerfile were not changed.
+
+CI, manual acceptance, release-normal and published-smoke now use the same locked
+client launcher without Ubuntu client package installation. Native standalone Perl
+remains available for deliberate compatibility checks; its old embedded Debian
+client builder delegates to the new launcher. Client IDs and tool versions are
+saved with reports. Docker Desktop routing is adapted only in the client image.
+
+Limitations: no native GitHub rerun, native AMD64 execution or full 309-scenario
+recipe has been performed for this change. AMD64 validation here is an emulated
+build. A fixed userland does not fix host kernel, CPU or scheduling differences,
+and the absence of future intermittent failures is not claimed. A historical APK
+removed upstream makes a fresh locked build fail rather than changing versions.
+The dedicated client was not published. No commit, tag or push was performed.
+
 ## Follow-up: zero-size assertion regression
 
 The manual full run at commit `3fb5b15` reported the same five size-probe failures

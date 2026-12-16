@@ -18,13 +18,9 @@ on:
         description: 'Verbose SSH diagnostics and diagnostic archive (review before sharing)'
         type: boolean
         default: false
-      strace:
-        description: 'RO-05-concurrent only: processes reduces tracing overhead; full follows SSH too'
-        type: choice
-        options: ['off', processes, full]
-        default: 'off'
 permissions:
   contents: read
+  packages: read
 jobs:
   full:
     strategy:
@@ -35,65 +31,31 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
-      - name: Install opt-in syscall tracer
-        if: ${{ inputs.strace != 'off' }}
-        run: sudo apt-get install -y --no-install-recommends strace
-      - name: Full acceptance
+      - name: Full acceptance with locked client
         env:
           IMAGE: ${{ inputs.image }}
           STORAGE: ${{ inputs.storage }}
           FILTER: ${{ inputs.filter }}
           DEBUG: ${{ inputs.debug }}
-          TRACE_MODE: ${{ inputs.strace }}
-          TRACE_ROOT: ${{ runner.temp }}/acceptance-strace
+          ACCEPTANCE_GHCR_USER: ${{ github.actor }}
+          ACCEPTANCE_GHCR_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          ACCEPTANCE_OUTPUT_DIR: ${{ runner.temp }}/acceptance
         run: |
-          mkdir -p "$RUNNER_TEMP/acceptance"
-          if [ "$TRACE_MODE" != off ]; then
-            case "$FILTER" in
-              ''|'^RO-05-concurrent$') FILTER='^RO-05-concurrent$';;
-              *) echo 'strace is restricted to ^RO-05-concurrent$ to avoid tracing secret-related tests' >&2; exit 2;;
-            esac
-            DEBUG=true
-            mkdir -p "$TRACE_ROOT"
-            chmod 0700 "$TRACE_ROOT"
-            {
-              uname -a
-              rsync --version
-              ssh -V
-              strace -V
-              git rev-parse HEAD
-            } > "$TRACE_ROOT/environment.txt" 2>&1
-          fi
           if [ "$IMAGE" = local ]; then
             docker build --pull -t ssh-transferd:acceptance .
             set -- --local-image ssh-transferd:acceptance
           else
             set -- --image "$IMAGE"
           fi
-          if [ -n "$FILTER" ]; then
-            set -- "$@" --filter "$FILTER"
-          fi
-          if [ "$DEBUG" = true ]; then
-            set -- "$@" --debug --archive-log
-          fi
-          if [ "$TRACE_MODE" != off ]; then
-            set -- "$@" --rsync "$GITHUB_WORKSPACE/tests/acceptance/support/trace-rsync.sh"
-          fi
-          perl tests/acceptance/ssh-transferd-acceptance.pl "$@" --suite full --storage "$STORAGE" --output-dir "$RUNNER_TEMP/acceptance"
+          if [ -n "$FILTER" ]; then set -- "$@" --filter "$FILTER"; fi
+          if [ "$DEBUG" = true ]; then set -- "$@" --debug --archive-log; fi
+          tests/acceptance/run.sh "$@" --suite full --storage "$STORAGE"
       - name: Upload opt-in debug archive
         uses: actions/upload-artifact@v7
-        if: ${{ always() && (inputs.debug || inputs.strace != 'off') }}
+        if: ${{ always() && inputs.debug }}
         with:
           name: debug-${{ matrix.runner }}
-          path: ssh-transferd-acceptance-*.tar.gz
-          retention-days: 7
-      - name: Upload opt-in syscall traces
-        uses: actions/upload-artifact@v7
-        if: ${{ always() && inputs.strace != 'off' }}
-        with:
-          name: strace-${{ matrix.runner }}-${{ inputs.strace }}
-          path: ${{ runner.temp }}/acceptance-strace/
+          path: ${{ runner.temp }}/acceptance/**/ssh-transferd-acceptance-*.tar.gz
           retention-days: 7
       - uses: actions/upload-artifact@v7
         if: always()
@@ -103,6 +65,8 @@ jobs:
             ${{ runner.temp }}/acceptance/**/results.json
             ${{ runner.temp }}/acceptance/**/results.md
             ${{ runner.temp }}/acceptance/**/junit.xml
+            ${{ runner.temp }}/acceptance/**/client-image.id
+            ${{ runner.temp }}/acceptance/**/client-versions.txt
             ${{ runner.temp }}/acceptance/**/logs/*.refusal.json
             ${{ runner.temp }}/acceptance/**/logs/RO-*.failure.server.log
             ${{ runner.temp }}/acceptance/**/logs/MOUNT-*.failure.server.log

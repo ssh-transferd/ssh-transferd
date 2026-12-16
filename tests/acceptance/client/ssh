@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+if [ "${SSH_TRANSFERD_CONNECT_HOST:-}" = host.docker.internal ]; then
+    exec /usr/bin/ssh-client -o 'ProxyCommand=socat STDIO TCP:host.docker.internal:%p' "$@"
+fi
+exec /usr/bin/ssh-client "$@"

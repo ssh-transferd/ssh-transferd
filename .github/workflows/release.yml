@@ -35,12 +35,12 @@ jobs:
         with:
           ref: ${{ inputs.version }}
           path: candidate
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
       - run: docker build --pull -t ssh-transferd:release-check candidate
       - name: Normal acceptance on local candidate
+        env:
+          ACCEPTANCE_OUTPUT_DIR: ${{ runner.temp }}/acceptance
         run: |
-          mkdir -p "$RUNNER_TEMP/acceptance"
-          perl tests/acceptance/ssh-transferd-acceptance.pl --local-image ssh-transferd:release-check --suite normal --output-dir "$RUNNER_TEMP/acceptance"
+          tests/acceptance/run.sh --local-image ssh-transferd:release-check --suite normal
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -49,6 +49,8 @@ jobs:
             ${{ runner.temp }}/acceptance/**/results.json
             ${{ runner.temp }}/acceptance/**/results.md
             ${{ runner.temp }}/acceptance/**/junit.xml
+            ${{ runner.temp }}/acceptance/**/client-image.id
+            ${{ runner.temp }}/acceptance/**/client-versions.txt
             ${{ runner.temp }}/acceptance/**/logs/*.refusal.json
             ${{ runner.temp }}/acceptance/**/logs/RO-*.failure.server.log
             ${{ runner.temp }}/acceptance/**/logs/MOUNT-*.failure.server.log
@@ -138,13 +140,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync openssh-client
       - name: Smoke exact published index on native runner
         env:
           DIGEST: ${{ needs.publish.outputs.digest }}
-        run: perl tests/acceptance/ssh-transferd-acceptance.pl --image "ghcr.io/ssh-transferd/ssh-transferd@$DIGEST" --suite smoke
+          ACCEPTANCE_GHCR_USER: ${{ github.actor }}
+          ACCEPTANCE_GHCR_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          ACCEPTANCE_OUTPUT_DIR: ${{ runner.temp }}/acceptance
+        run: tests/acceptance/run.sh --image "ghcr.io/ssh-transferd/ssh-transferd@$DIGEST" --suite smoke

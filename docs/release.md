@@ -65,9 +65,9 @@ See [acceptance tooling](../tests/acceptance/README.md). Run locally:
 
 ```sh
 docker build -t ssh-transferd:local .
-perl tests/acceptance/ssh-transferd-acceptance.pl --local-image ssh-transferd:local --suite smoke
-perl tests/acceptance/ssh-transferd-acceptance.pl --tag 0.1.3 --suite smoke
-perl tests/acceptance/ssh-transferd-acceptance.pl --local-image ssh-transferd:local --previous-image ghcr.io/ssh-transferd/ssh-transferd:0.1.3 --suite full --max-size-mib 256 --archive-log
+tests/acceptance/run.sh --local-image ssh-transferd:local --suite smoke
+tests/acceptance/run.sh --tag 0.1.3 --suite smoke
+tests/acceptance/run.sh --local-image ssh-transferd:local --previous-image ghcr.io/ssh-transferd/ssh-transferd:0.1.3 --suite full --max-size-mib 256 --archive-log
 prove tests/acceptance/t
 sh tests/release/policy.sh
 sh tests/release/transport.sh
@@ -75,8 +75,10 @@ sh tests/release/transport.sh
 
 The **Manual full acceptance** workflow supports local builds or published references
 and one selected storage backend; both MOUNT scenarios already exercise volume and
-bind. CI uploads only JSON, Markdown and JUnit reports for seven days, never whole
-run directories, credentials, or archives. Review diagnostics before sharing.
+bind. CI uploads selected reports, client image/tool identities and refusal diagnostics
+for seven days. Ordinary runs exclude archives; the manual debug option explicitly
+adds the harness's diagnostic archive. Whole run directories and credentials are
+never uploaded. Review diagnostics before sharing.
 
 ## Debug an intermittent acceptance failure
 
@@ -94,26 +96,11 @@ still contain sensitive information. Retention is seven days. Compare a failed
 run with a successful run using the same inputs and revision. No retry or extra
 latency is introduced by this workflow option.
 
-### Trace the client on native GitHub runners
+## Locked test client
 
-For the rsync/SSH shutdown race, start **Manual full acceptance** on `main` with
-`image=local`, `storage=volume`, `filter=^RO-05-concurrent$`, and
-`strace=processes`. This records rsync's process creation, signals and exits while
-leaving SSH untraced to reduce scheduling changes. Then compare a run using
-`strace=full`, which follows SSH children and includes writes and polling.
-Neither mode adds sleeps, retries or sudo to the test command. Debug logging and
-the harness archive are enabled automatically. Normal runs default to `strace=off`.
-
-Tracing is restricted to this synthetic-data scenario: an empty filter selects it
-when tracing is enabled; another filter is rejected. Read syscalls are deliberately
-excluded to avoid dumping generated private-key file contents. Traces can still
-contain diagnostic paths, test data and protocol bytes; review before sharing.
-
-Download both `strace-ubuntu-24.04-arm-processes` (or `-full`) and the corresponding
-`debug-ubuntu-24.04-arm` artifact. The trace artifact includes client/kernel versions
-and the Git revision in `environment.txt`. AMD64 produces the same artifacts for
-comparison. Trace directories are unique for each rsync invocation, including the
-initial dependency check. Artifacts remain available for seven days even if a test
-fails. `strace` changes scheduling, so a successful traced run does not disprove
-an intermittent race. Start a new run to collect another observation; do not
-silently rerun or relax failed assertions inside the harness.
+All CI and release acceptance commands use the dedicated Alpine test client through
+`tests/acceptance/run.sh` or `client.sh`. The base image digests and complete APK
+lock are versioned in `tests/acceptance/client/`; native Ubuntu client installation
+and the advanced strace workflow have been removed. See the acceptance guide for
+rebuilding, package availability limits and Docker Desktop routing. The production
+server image never copies the client tools or tests.

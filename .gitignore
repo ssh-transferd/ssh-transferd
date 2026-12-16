@@ -18,3 +18,5 @@ id_ed25519
 /ssh-transferd-acceptance-*.tar.gz
 *.tdy
 *.ERR
+
+/.acceptance-runs/

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.7 — 2026-12-16 (development)
+
+- Replace advanced strace debugging with a dedicated, version-locked Alpine test client used locally and in CI, including modern rsync/OpenSSH and recorded image/tool versions.
+- Remove syscall tracing inputs, wrappers and tests; preserve ordinary SSH diagnostics and strict acceptance assertions.
+
 ## 0.2.6 — 2026-12-15 (development)
 
 - Add opt-in native GitHub syscall tracing for RO-05-concurrent, with lightweight
