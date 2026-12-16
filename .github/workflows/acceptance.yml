@@ -40,16 +40,7 @@ jobs:
           ACCEPTANCE_GHCR_USER: ${{ github.actor }}
           ACCEPTANCE_GHCR_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           ACCEPTANCE_OUTPUT_DIR: ${{ runner.temp }}/acceptance
-        run: |
-          if [ "$IMAGE" = local ]; then
-            docker build --pull --no-cache -t ssh-transferd:acceptance .
-            set -- --local-image ssh-transferd:acceptance
-          else
-            set -- --image "$IMAGE"
-          fi
-          if [ -n "$FILTER" ]; then set -- "$@" --filter "$FILTER"; fi
-          if [ "$DEBUG" = true ]; then set -- "$@" --debug --archive-log; fi
-          tests/acceptance/run.sh "$@" --suite full --storage "$STORAGE"
+        run: sh tests/acceptance/github-full.sh
       - name: Upload opt-in debug archive
         uses: actions/upload-artifact@v7
         if: ${{ always() && inputs.debug }}

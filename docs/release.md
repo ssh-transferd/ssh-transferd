@@ -96,6 +96,26 @@ still contain sensitive information. Retention is seven days. Compare a failed
 run with a successful run using the same inputs and revision. No retry or extra
 latency is introduced by this workflow option.
 
+## Docker Hub authentication failures before acceptance
+
+If `docker build` fails resolving `alpine` with `401 Unauthorized` or
+`429 too many failed login attempts`, acceptance has not started. This is registry
+authentication failure, not a transfer/security scenario failure. The runner's
+Docker Hub credentials can affect public pulls even though the workflow does not
+perform a Docker Hub login.
+
+The manual full workflow uses `tests/acceptance/github-full.sh` with an empty,
+private temporary Docker configuration under `RUNNER_TEMP`. Public base-image
+pulls are anonymous, without reading or changing the runner's inherited credentials
+or helpers. The configuration is removed on exit, including test failure. This
+wrapper is specific to GitHub's local default Docker daemon, not a replacement for
+the developer's Docker Desktop context/configuration.
+
+GHCR authentication remains inside the test client with a separate temporary
+configuration and the read-only repository token. Do not use a GitHub token as a
+Docker Hub credential. Anonymous Docker Hub limits and registry outages can still
+prevent downloads; the wrapper does not mask those failures or retry failed tests.
+
 ## Shared Alpine test client
 
 Maintainer decision, 2026-12-16: current stable-Alpine security updates take
