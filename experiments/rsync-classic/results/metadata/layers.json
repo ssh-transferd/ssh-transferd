@@ -1,0 +1,60 @@
+[
+   {
+      "layers" : [
+         {
+            "gzip_bytes" : 4038826,
+            "path" : "blobs/sha256/3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54"
+         },
+         {
+            "gzip_bytes" : 6100629,
+            "path" : "blobs/sha256/6304208e479c57223bdc91a6434d2707e717b654c7029782c55bdafe38b3e330"
+         },
+         {
+            "gzip_bytes" : 4229,
+            "path" : "blobs/sha256/e8d84aebac751cfa7d2c2fa96f27ad8494bcbbd0f912ba636440a2665fdcbdc7"
+         },
+         {
+            "gzip_bytes" : 2612568,
+            "path" : "blobs/sha256/99c10a4a697a619d287f95baf6cedd892a99f9e83b7ef67f7b815026e553709a"
+         }
+      ],
+      "tags" : [
+         "ssh-transferd:0.2.8"
+      ]
+   },
+   {
+      "layers" : [
+         {
+            "gzip_bytes" : 4038826,
+            "path" : "blobs/sha256/3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54"
+         },
+         {
+            "gzip_bytes" : 6100629,
+            "path" : "blobs/sha256/6304208e479c57223bdc91a6434d2707e717b654c7029782c55bdafe38b3e330"
+         },
+         {
+            "gzip_bytes" : 4229,
+            "path" : "blobs/sha256/e8d84aebac751cfa7d2c2fa96f27ad8494bcbbd0f912ba636440a2665fdcbdc7"
+         },
+         {
+            "gzip_bytes" : 2612568,
+            "path" : "blobs/sha256/99c10a4a697a619d287f95baf6cedd892a99f9e83b7ef67f7b815026e553709a"
+         },
+         {
+            "gzip_bytes" : 15742853,
+            "path" : "blobs/sha256/bae62fe063a64e01d35eafe2bf955869843f975e40d2ffcae5df4d68a6824ec4"
+         },
+         {
+            "gzip_bytes" : 485,
+            "path" : "blobs/sha256/145c75964ce1f9bb92c82c6a4c5fb1c1dd0a157ea2030109b40487d092668d6d"
+         },
+         {
+            "gzip_bytes" : 21018457,
+            "path" : "blobs/sha256/8dadaedaf43c53a8844303a70ae176cd811ccc4e73a40432733a5b746c0b8dc2"
+         }
+      ],
+      "tags" : [
+         "ssh-transferd-experiment:rrsync"
+      ]
+   }
+]

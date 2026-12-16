@@ -1,0 +1,6 @@
+rsync  version 3.4.1  protocol version 32
+Copyright (C) 1996-2025 by Andrew Tridgell, Wayne Davison, and others.
+2924bcb3a1ed8b551fc101f740b9f0fe0a202b115027647cf69850d65fd88c52  source.tar.gz
+rsync  version 3.2.7  protocol version 31
+Copyright (C) 1996-2022 by Andrew Tridgell, Wayne Davison, and others.
+4e7d9d3f6ed10878c58c5fb724a67dacf4b6aac7340b13e488fb2dc41346f2bb  source.tar.gz

@@ -1,0 +1,3 @@
+.acceptance-runs/client-F1aU48BU/ssh-transferd-acceptance-VsxNXh3y/logs/CAPTURE-plain-0050.stderr:EXPERIMENT_ORIGINAL=<rsync --server -tre.iLsfxCIvu . /data/a\ b>
+.acceptance-runs/client-F1aU48BU/ssh-transferd-acceptance-VsxNXh3y/logs/CAPTURE-protected-0051.stderr:EXPERIMENT_ORIGINAL=<rsync --server -stre.iLsfxCIvu>
+.acceptance-runs/client-F1aU48BU/ssh-transferd-acceptance-VsxNXh3y/logs/CAPTURE-old-0052.stderr:EXPERIMENT_ORIGINAL=<rsync --server -tre.iLsfxCIvu . /data/a b>

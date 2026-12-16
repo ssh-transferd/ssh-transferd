@@ -1,0 +1,2 @@
+3014816 /probe
+/lib/ld-musl-aarch64.so.1: /probe: Not a valid dynamic program

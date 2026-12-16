@@ -16,4 +16,27 @@
 - Operator documentation for quotas, external log collection, snapshots and shared storage.
 - Image signing and automated security rebuilds with tested CI.
 
-Non-goals: Debian variant, custom identity policy, duplicate-key tracking, database, web UI, Python/Perl/Bash runtime, unrestricted SSH shell, rsync-only deposit modes, password plaintext configuration.
+## Architecture decision — 2026-12-16
+
+Classic rsync over SSH (`user@host:/data/`) is **NO-GO**. No evaluated solution
+has demonstrated sufficient security, compatibility and performance within the
+project's minimal runtime and maintenance constraints. Do not implement it or
+resume exploration without an explicit maintainer decision to reopen the topic.
+
+`rrsync` and a Python runtime are excluded from the solution. A custom POSIX
+shell parser is also rejected; a compiled syntax probe is not an approved
+dispatcher. Keep SFTP, modern SCP and rsync daemon over SSH
+(`user@host::data/`).
+
+See the
+[recorded decision and historical evidence](docs/research/rsync-classic-over-ssh.md).
+
+Legacy SCP (`scp -O`) is also excluded, including an optional compatibility mode.
+Restricting wildcard/path behavior would complicate compatibility and user
+instructions. Keep modern SCP over SFTP. Older hosts should use a recent OpenSSH
+client, installed locally or provided by a client-only container, rather than
+relaxing server restrictions.
+
+Non-goals: classic rsync over SSH, legacy SCP compatibility, Debian variant, custom identity policy,
+duplicate-key tracking, database, web UI, Python/Perl/Bash runtime, unrestricted
+SSH shell, rsync-only deposit modes, password plaintext configuration.

@@ -1,0 +1,38 @@
+[
+   {
+      "copy_container_wall_seconds" : 0.376932859420776,
+      "du" : "5556\t/tmp/jails\n5552\t/opt/ssh-transferd/jail\n",
+      "image" : "ssh-transferd:0.2.8",
+      "users" : 1
+   },
+   {
+      "copy_container_wall_seconds" : 0.430477857589722,
+      "du" : "55524\t/tmp/jails\n5552\t/opt/ssh-transferd/jail\n",
+      "image" : "ssh-transferd:0.2.8",
+      "users" : 10
+   },
+   {
+      "copy_container_wall_seconds" : 1.01955795288086,
+      "du" : "555204\t/tmp/jails\n5552\t/opt/ssh-transferd/jail\n",
+      "image" : "ssh-transferd:0.2.8",
+      "users" : 100
+   },
+   {
+      "copy_container_wall_seconds" : 0.502279043197632,
+      "du" : "58380\t/tmp/jails\n58408\t/opt/ssh-transferd/jail\n",
+      "image" : "ssh-transferd-experiment:rrsync",
+      "users" : 1
+   },
+   {
+      "copy_container_wall_seconds" : 1.41406393051147,
+      "du" : "583764\t/tmp/jails\n58408\t/opt/ssh-transferd/jail\n",
+      "image" : "ssh-transferd-experiment:rrsync",
+      "users" : 10
+   },
+   {
+      "copy_container_wall_seconds" : 11.3267719745636,
+      "du" : "5837604\t/tmp/jails\n58408\t/opt/ssh-transferd/jail\n",
+      "image" : "ssh-transferd-experiment:rrsync",
+      "users" : 100
+   }
+]

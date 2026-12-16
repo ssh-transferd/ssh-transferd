@@ -1,0 +1,18 @@
+[
+  {
+    "name": "python3",
+    "version": "3.14.11-r0"
+  }, {
+    "name": "rrsync",
+    "version": "3.5.2-r1"
+  }, {
+    "name": "rsync",
+    "version": "3.5.2-r1"
+  }
+]
+58408	/opt/ssh-transferd/jail
+89114fa017306b6681d6af04cb5bd96d86eed684882940da735ba5c8b18a56f9  /usr/bin/rrsync
+664:        # verbosity for that.  --confine-root bounds the server's own resolution
+667:        rsync_opts.append('--confine-root=' + os.getcwd())
+693:    if args.no_lock:
+1034:    elif not args.no_lock:

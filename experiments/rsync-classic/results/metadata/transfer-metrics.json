@@ -1,0 +1,48 @@
+{
+   "samples" : [
+      {
+         "bytes" : 8388608,
+         "classic_seconds" : 0.78,
+         "daemon_seconds" : 0.62
+      },
+      {
+         "bytes" : 8388608,
+         "classic_seconds" : 0.826,
+         "daemon_seconds" : 0.636
+      },
+      {
+         "bytes" : 8388608,
+         "classic_seconds" : 0.832,
+         "daemon_seconds" : 0.619
+      }
+   ],
+   "stats" : {
+      "base" : "logs/CLASSIC-metrics-0050",
+      "command" : [
+         "docker",
+         "stats",
+         "--no-stream",
+         "--format",
+         "{{json .}}",
+         "ssh-transferd-test-2kfiecxn"
+      ],
+      "err" : "",
+      "out" : "{\"BlockIO\":\"0B / 467MB\",\"CPUPerc\":\"0.56%\",\"Container\":\"ssh-transferd-test-2kfiecxn\",\"ID\":\"49a73feebeb0\",\"MemPerc\":\"0.75%\",\"MemUsage\":\"59.16MiB / 7.748GiB\",\"Name\":\"ssh-transferd-test-2kfiecxn\",\"NetIO\":\"1.59MB / 8.54kB\",\"PIDs\":\"6\"}\n",
+      "rc" : 0,
+      "seconds" : 1.547
+   },
+   "top" : {
+      "base" : "logs/CLASSIC-metrics-0049",
+      "command" : [
+         "docker",
+         "top",
+         "ssh-transferd-test-2kfiecxn",
+         "-eo",
+         "pid,rss,comm"
+      ],
+      "err" : "",
+      "out" : "PID                 RSS                 COMMAND\n65163               4468                sshd\n65573               5060                sshd-session\n65575               4544                sshd-session\n65576               14904               rrsync\n65588               1860                rsync\n65589               1672                rsync\n",
+      "rc" : 0,
+      "seconds" : 0.052
+   }
+}

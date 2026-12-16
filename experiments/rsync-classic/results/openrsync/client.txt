@@ -1,0 +1,1224 @@
+rsync(63024): error: unexpected end of file
+rsync(63024): error: io_read_nonblocking
+rsync(63024): error: io_read_buf
+rsync(63024): error: io_read_int
+rsync(63024): warning: child 63025 exited with status 93
+rsync(63026): error: unexpected end of file
+rsync(63026): error: io_read_nonblocking
+rsync(63026): error: io_read_buf
+rsync(63026): error: io_read_int
+rsync(63026): warning: child 63027 exited with status 93
+rsync(63028): error: unexpected end of file
+rsync(63028): error: io_read_nonblocking
+rsync(63028): error: io_read_buf
+rsync(63028): error: io_read_int
+rsync(63028): warning: child 63029 exited with status 93
+rsync(63030): error: unexpected end of file
+rsync(63030): error: io_read_nonblocking
+rsync(63030): error: io_read_buf
+rsync(63030): error: io_read_int
+rsync(63030): warning: child 63031 exited with status 93
+rsync(63032): error: unexpected end of file
+rsync(63032): error: io_read_nonblocking
+rsync(63032): error: io_read_buf
+rsync(63032): error: io_read_int
+rsync(63032): warning: child 63033 exited with status 93
+rsync(63034): error: unexpected end of file
+rsync(63034): error: io_read_nonblocking
+rsync(63034): error: io_read_buf
+rsync(63034): error: io_read_int
+rsync(63034): warning: child 63035 exited with status 93
+rsync(63036): error: unexpected end of file
+rsync(63036): error: io_read_nonblocking
+rsync(63036): error: io_read_buf
+rsync(63036): error: io_read_int
+rsync(63036): warning: child 63037 exited with status 93
+rsync(63038): error: unexpected end of file
+rsync(63038): error: io_read_nonblocking
+rsync(63038): error: io_read_buf
+rsync(63038): error: io_read_int
+rsync(63038): warning: child 63039 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync(63044): error: unexpected end of file
+rsync(63044): error: io_read_nonblocking
+rsync(63044): error: io_read_buf
+rsync(63044): error: io_read_int
+rsync(63044): warning: child 63045 exited with status 93
+rsync(63046): error: unexpected end of file
+rsync(63046): error: io_read_nonblocking
+rsync(63046): error: io_read_buf
+rsync(63046): error: io_read_int
+rsync(63046): warning: child 63047 exited with status 93
+rsync(63048): error: unexpected end of file
+rsync(63048): error: io_read_nonblocking
+rsync(63048): error: io_read_buf
+rsync(63048): error: io_read_int
+rsync(63048): warning: child 63049 exited with status 93
+rsync(63050): error: unexpected end of file
+rsync(63050): error: io_read_nonblocking
+rsync(63050): error: io_read_buf
+rsync(63050): error: io_read_int
+rsync(63050): warning: child 63051 exited with status 93
+rsync(63053): error: unexpected end of file
+rsync(63053): error: io_read_nonblocking
+rsync(63053): error: io_read_buf
+rsync(63053): error: io_read_int
+rsync(63053): warning: child 63054 exited with status 93
+rsync(63055): error: unexpected end of file
+rsync(63055): error: io_read_nonblocking
+rsync(63055): error: io_read_buf
+rsync(63055): error: io_read_int
+rsync(63055): warning: child 63056 exited with status 93
+rsync(63057): error: unexpected end of file
+rsync(63057): error: io_read_nonblocking
+rsync(63057): error: io_read_buf
+rsync(63057): error: io_read_int
+rsync(63057): warning: child 63058 exited with status 93
+rsync(63059): error: unexpected end of file
+rsync(63059): error: io_read_nonblocking
+rsync(63059): error: io_read_buf
+rsync(63059): error: io_read_int
+rsync(63059): warning: child 63060 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync(63065): error: unexpected end of file
+rsync(63065): error: io_read_nonblocking
+rsync(63065): error: io_read_buf
+rsync(63065): error: io_read_int
+rsync(63065): warning: child 63066 exited with status 93
+rsync(63067): error: unexpected end of file
+rsync(63067): error: io_read_nonblocking
+rsync(63067): error: io_read_buf
+rsync(63067): error: io_read_int
+rsync(63067): warning: child 63068 exited with status 93
+rsync(63069): error: unexpected end of file
+rsync(63069): error: io_read_nonblocking
+rsync(63069): error: io_read_buf
+rsync(63069): error: io_read_int
+rsync(63069): warning: child 63070 exited with status 93
+rsync(63071): error: unexpected end of file
+rsync(63071): error: io_read_nonblocking
+rsync(63071): error: io_read_buf
+rsync(63071): error: io_read_int
+rsync(63071): warning: child 63072 exited with status 93
+rsync(63073): error: unexpected end of file
+rsync(63073): error: io_read_nonblocking
+rsync(63073): error: io_read_buf
+rsync(63073): error: io_read_int
+rsync(63073): warning: child 63074 exited with status 93
+rsync(63075): error: unexpected end of file
+rsync(63075): error: io_read_nonblocking
+rsync(63075): error: io_read_buf
+rsync(63075): error: io_read_int
+rsync(63075): warning: child 63076 exited with status 93
+rsync(63077): error: unexpected end of file
+rsync(63077): error: io_read_nonblocking
+rsync(63077): error: io_read_buf
+rsync(63077): error: io_read_int
+rsync(63077): warning: child 63078 exited with status 93
+rsync(63079): error: unexpected end of file
+rsync(63079): error: io_read_nonblocking
+rsync(63079): error: io_read_buf
+rsync(63079): error: io_read_int
+rsync(63079): warning: child 63080 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync(63085): error: unexpected end of file
+rsync(63085): error: io_read_nonblocking
+rsync(63085): error: io_read_buf
+rsync(63085): error: io_read_int
+rsync(63085): warning: child 63086 exited with status 93
+rsync(63087): error: unexpected end of file
+rsync(63087): error: io_read_nonblocking
+rsync(63087): error: io_read_buf
+rsync(63087): error: io_read_int
+rsync(63087): warning: child 63088 exited with status 93
+rsync(63089): error: unexpected end of file
+rsync(63089): error: io_read_nonblocking
+rsync(63089): error: io_read_buf
+rsync(63089): error: io_read_int
+rsync(63089): warning: child 63090 exited with status 93
+rsync(63091): error: unexpected end of file
+rsync(63091): error: io_read_nonblocking
+rsync(63091): error: io_read_buf
+rsync(63091): error: io_read_int
+rsync(63091): warning: child 63092 exited with status 93
+rsync(63093): error: unexpected end of file
+rsync(63093): error: io_read_nonblocking
+rsync(63093): error: io_read_buf
+rsync(63093): error: io_read_int
+rsync(63093): warning: child 63094 exited with status 93
+rsync(63095): error: unexpected end of file
+rsync(63095): error: io_read_nonblocking
+rsync(63095): error: io_read_buf
+rsync(63095): error: io_read_int
+rsync(63095): warning: child 63096 exited with status 93
+rsync(63097): error: unexpected end of file
+rsync(63097): error: io_read_nonblocking
+rsync(63097): error: io_read_buf
+rsync(63097): error: io_read_int
+rsync(63097): warning: child 63098 exited with status 93
+rsync(63099): error: unexpected end of file
+rsync(63099): error: io_read_nonblocking
+rsync(63099): error: io_read_buf
+rsync(63099): error: io_read_int
+rsync(63099): warning: child 63100 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync(63105): error: unexpected end of file
+rsync(63105): error: io_read_nonblocking
+rsync(63105): error: io_read_buf
+rsync(63105): error: io_read_int
+rsync(63105): warning: child 63106 exited with status 93
+rsync(63107): error: unexpected end of file
+rsync(63107): error: io_read_nonblocking
+rsync(63107): error: io_read_buf
+rsync(63107): error: io_read_int
+rsync(63107): warning: child 63108 exited with status 93
+rsync(63109): error: unexpected end of file
+rsync(63109): error: io_read_nonblocking
+rsync(63109): error: io_read_buf
+rsync(63109): error: io_read_int
+rsync(63109): warning: child 63110 exited with status 93
+rsync(63111): error: unexpected end of file
+rsync(63111): error: io_read_nonblocking
+rsync(63111): error: io_read_buf
+rsync(63111): error: io_read_int
+rsync(63111): warning: child 63112 exited with status 93
+rsync(63113): error: unexpected end of file
+rsync(63113): error: io_read_nonblocking
+rsync(63113): error: io_read_buf
+rsync(63113): error: io_read_int
+rsync(63113): warning: child 63114 exited with status 93
+rsync(63115): error: unexpected end of file
+rsync(63115): error: io_read_nonblocking
+rsync(63115): error: io_read_buf
+rsync(63115): error: io_read_int
+rsync(63115): warning: child 63116 exited with status 93
+rsync(63117): error: unexpected end of file
+rsync(63117): error: io_read_nonblocking
+rsync(63117): error: io_read_buf
+rsync(63117): error: io_read_int
+rsync(63117): warning: child 63118 exited with status 93
+rsync(63119): error: unexpected end of file
+rsync(63119): error: io_read_nonblocking
+rsync(63119): error: io_read_buf
+rsync(63119): error: io_read_int
+rsync(63119): warning: child 63120 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync(63125): error: unexpected end of file
+rsync(63125): error: io_read_nonblocking
+rsync(63125): error: io_read_buf
+rsync(63125): error: io_read_int
+rsync(63125): warning: child 63126 exited with status 93
+rsync(63127): error: unexpected end of file
+rsync(63127): error: io_read_nonblocking
+rsync(63127): error: io_read_buf
+rsync(63127): error: io_read_int
+rsync(63127): warning: child 63128 exited with status 93
+rsync(63129): error: unexpected end of file
+rsync(63129): error: io_read_nonblocking
+rsync(63129): error: io_read_buf
+rsync(63129): error: io_read_int
+rsync(63129): warning: child 63130 exited with status 93
+rsync(63131): error: unexpected end of file
+rsync(63131): error: io_read_nonblocking
+rsync(63131): error: io_read_buf
+rsync(63131): error: io_read_int
+rsync(63131): warning: child 63132 exited with status 93
+rsync(63133): error: unexpected end of file
+rsync(63133): error: io_read_nonblocking
+rsync(63133): error: io_read_buf
+rsync(63133): error: io_read_int
+rsync(63133): warning: child 63134 exited with status 93
+rsync(63135): error: unexpected end of file
+rsync(63135): error: io_read_nonblocking
+rsync(63135): error: io_read_buf
+rsync(63135): error: io_read_int
+rsync(63135): warning: child 63136 exited with status 93
+rsync(63137): error: unexpected end of file
+rsync(63137): error: io_read_nonblocking
+rsync(63137): error: io_read_buf
+rsync(63137): error: io_read_int
+rsync(63137): warning: child 63138 exited with status 93
+rsync(63139): error: unexpected end of file
+rsync(63139): error: io_read_nonblocking
+rsync(63139): error: io_read_buf
+rsync(63139): error: io_read_int
+rsync(63139): warning: child 63140 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync(63145): error: unexpected end of file
+rsync(63145): error: io_read_nonblocking
+rsync(63145): error: io_read_buf
+rsync(63145): error: io_read_int
+rsync(63145): warning: child 63146 exited with status 93
+rsync(63147): error: unexpected end of file
+rsync(63147): error: io_read_nonblocking
+rsync(63147): error: io_read_buf
+rsync(63147): error: io_read_int
+rsync(63147): warning: child 63148 exited with status 93
+rsync(63149): error: unexpected end of file
+rsync(63149): error: io_read_nonblocking
+rsync(63149): error: io_read_buf
+rsync(63149): error: io_read_int
+rsync(63149): warning: child 63150 exited with status 93
+rsync(63151): error: unexpected end of file
+rsync(63151): error: io_read_nonblocking
+rsync(63151): error: io_read_buf
+rsync(63151): error: io_read_int
+rsync(63151): warning: child 63152 exited with status 93
+rsync(63153): error: unexpected end of file
+rsync(63153): error: io_read_nonblocking
+rsync(63153): error: io_read_buf
+rsync(63153): error: io_read_int
+rsync(63153): warning: child 63154 exited with status 93
+rsync(63155): error: unexpected end of file
+rsync(63155): error: io_read_nonblocking
+rsync(63155): error: io_read_buf
+rsync(63155): error: io_read_int
+rsync(63155): warning: child 63156 exited with status 93
+rsync(63157): error: unexpected end of file
+rsync(63157): error: io_read_nonblocking
+rsync(63157): error: io_read_buf
+rsync(63157): error: io_read_int
+rsync(63157): warning: child 63158 exited with status 93
+rsync(63159): error: unexpected end of file
+rsync(63159): error: io_read_nonblocking
+rsync(63159): error: io_read_buf
+rsync(63159): error: io_read_int
+rsync(63159): warning: child 63160 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync(63165): error: unexpected end of file
+rsync(63165): error: io_read_nonblocking
+rsync(63165): error: io_read_buf
+rsync(63165): error: io_read_int
+rsync(63165): warning: child 63166 exited with status 93
+rsync(63167): error: unexpected end of file
+rsync(63167): error: io_read_nonblocking
+rsync(63167): error: io_read_buf
+rsync(63167): error: io_read_int
+rsync(63167): warning: child 63168 exited with status 93
+rsync(63169): error: unexpected end of file
+rsync(63169): error: io_read_nonblocking
+rsync(63169): error: io_read_buf
+rsync(63169): error: io_read_int
+rsync(63169): warning: child 63170 exited with status 93
+rsync(63171): error: unexpected end of file
+rsync(63171): error: io_read_nonblocking
+rsync(63171): error: io_read_buf
+rsync(63171): error: io_read_int
+rsync(63171): warning: child 63172 exited with status 93
+rsync(63173): error: unexpected end of file
+rsync(63173): error: io_read_nonblocking
+rsync(63173): error: io_read_buf
+rsync(63173): error: io_read_int
+rsync(63173): warning: child 63174 exited with status 93
+rsync(63175): error: unexpected end of file
+rsync(63175): error: io_read_nonblocking
+rsync(63175): error: io_read_buf
+rsync(63175): error: io_read_int
+rsync(63175): warning: child 63176 exited with status 93
+rsync(63177): error: unexpected end of file
+rsync(63177): error: io_read_nonblocking
+rsync(63177): error: io_read_buf
+rsync(63177): error: io_read_int
+rsync(63177): warning: child 63178 exited with status 93
+rsync(63179): error: unexpected end of file
+rsync(63179): error: io_read_nonblocking
+rsync(63179): error: io_read_buf
+rsync(63179): error: io_read_int
+rsync(63179): warning: child 63180 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync(63185): error: unexpected end of file
+rsync(63185): error: io_read_nonblocking
+rsync(63185): error: io_read_buf
+rsync(63185): error: io_read_int
+rsync(63185): warning: child 63186 exited with status 93
+rsync(63187): error: unexpected end of file
+rsync(63187): error: io_read_nonblocking
+rsync(63187): error: io_read_buf
+rsync(63187): error: io_read_int
+rsync(63187): warning: child 63188 exited with status 93
+rsync(63189): error: unexpected end of file
+rsync(63189): error: io_read_nonblocking
+rsync(63189): error: io_read_buf
+rsync(63189): error: io_read_int
+rsync(63189): warning: child 63190 exited with status 93
+rsync(63191): error: unexpected end of file
+rsync(63191): error: io_read_nonblocking
+rsync(63191): error: io_read_buf
+rsync(63191): error: io_read_int
+rsync(63191): warning: child 63192 exited with status 93
+rsync(63193): error: unexpected end of file
+rsync(63193): error: io_read_nonblocking
+rsync(63193): error: io_read_buf
+rsync(63193): error: io_read_int
+rsync(63193): warning: child 63194 exited with status 93
+rsync(63195): error: unexpected end of file
+rsync(63195): error: io_read_nonblocking
+rsync(63195): error: io_read_buf
+rsync(63195): error: io_read_int
+rsync(63195): warning: child 63196 exited with status 93
+rsync(63197): error: unexpected end of file
+rsync(63197): error: io_read_nonblocking
+rsync(63197): error: io_read_buf
+rsync(63197): error: io_read_int
+rsync(63197): warning: child 63198 exited with status 93
+rsync(63199): error: unexpected end of file
+rsync(63199): error: io_read_nonblocking
+rsync(63199): error: io_read_buf
+rsync(63199): error: io_read_int
+rsync(63199): warning: child 63200 exited with status 93
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: invalid option -- s
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory
+rsync: unrecognized option `--old-args'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+	[--checksum-seed=NUM] [--chmod=mode] [--compare-dest=dir] [--compress]
+	[--compress-level=NUM] [--contimeout] [--copy-dest=dir]
+	[--copy-unsafe-links] [--del]
+	[--delete-after | --delete-before | --delete-delay | --delete-during]
+	[--delete-excluded] [--delay-updates] [--dirs] [--no-dirs]
+	[--existing] [--exclude=pattern] [--exclude-from=file] [--executability]
+	[--extended-attributes]
+	[--existing] [--files-from=filespec] [--force] [--ignore-errors]
+	[--ignore-existing] [--ignore-non-existing] [--include=pattern]
+	[--include-from=file] [--inplace] [--itemize-changes]
+	[--keep-dirlinks] [--link-dest=dir] [--list-only]
+	[--max-delete=NUM] [--max-size=SIZE] [--min-size=SIZE]
+	[--modify-window=sec] [--no-implied-dirs] [--no-motd] [--numeric-ids]
+	[--out-format=FMT] [--partial] [--partial-dir] [--password-file=pwfile]
+	[--port=portnumber] [--progress] [--protocol=NUM] [--prune-empty-dirs]
+	[--read-batch=file] [--remove-source-files] [--rsync-path=program]
+	[--safe-links] [--size-only] [--sockopts=sockopts] [--specials]
+	[--stats] [--suffix] [--super] [--timeout=seconds]
+	[--only-write-batch=file | --write-batch=file]
+	source ... directory

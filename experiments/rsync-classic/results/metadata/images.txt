@@ -1,0 +1,6 @@
+["ssh-transferd:0.2.8"] sha256:4ade823c281b65e721e3de7a604f1438ad8d097e54ff19dce9acfbbf5b0d0403 arm64 27956139
+["ssh-transferd-experiment:rrsync"] sha256:cf05ee74e91f3e659e539ce6ac2ea7a93499c06f61368ce8301739da8e8b9460 arm64 129772046
+["ssh-transferd-experiment:nolock"] sha256:8ccabf90c6c23bbb01b667a523ec3fe453cd11e8c8541267a777d6918137019f arm64 129773832
+["ssh-transferd-experiment:capture"] sha256:36a1a7197cf2d074bd80dc82dffdbad3b0aeb8e14708916bf3c4f3a8968367be arm64 129773580
+["ssh-transferd-experiment:client341"] sha256:1d7663544b3a5a1e651642026a0fe561595f26ecf1b86717a00d3ce9a3e9dae7 arm64 187229037
+["ssh-transferd-experiment:client327"] sha256:19e9ecf8260e77a3554637aed67274af43788315e8880922ac310004caa34f4e arm64 185925077

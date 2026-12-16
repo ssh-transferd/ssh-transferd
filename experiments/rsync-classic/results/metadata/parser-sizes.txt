@@ -1,0 +1,5 @@
+ 3014816 /tmp/classic-parser-arm64
+ 3170464 /tmp/classic-parser-amd64
+ 6185280 total
+/tmp/classic-parser-arm64: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=xLYIKAqcvRZ39wsASLww/-iL9njXfE8QZZu-lTDRL/9gV9i5KAxB_gM7eSeJvW/ye06ovUX7JCXXDETtJvU, BuildID[sha1]=e7eac23bf941226b31552def054e7989d93eae4b, stripped
+/tmp/classic-parser-amd64: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go BuildID=62nMwzFRw6mIea4OgCC_/foCMZDulmKMv70x8OLa3/fPcus292kwwRh93zX2-Y/IdPxH-jfgt-hVv8fhfee, BuildID[sha1]=05e8de94fee7354b42204bc70b638f9e581e477d, stripped

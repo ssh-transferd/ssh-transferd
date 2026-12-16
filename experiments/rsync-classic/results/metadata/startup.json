@@ -1,0 +1,32 @@
+[
+   {
+      "image" : "ssh-transferd:0.2.8",
+      "service_start_wall_seconds" : 0.58907413482666,
+      "users" : 1
+   },
+   {
+      "image" : "ssh-transferd:0.2.8",
+      "service_start_wall_seconds" : 0.576250076293945,
+      "users" : 10
+   },
+   {
+      "image" : "ssh-transferd:0.2.8",
+      "service_start_wall_seconds" : 3.08929896354675,
+      "users" : 100
+   },
+   {
+      "image" : "ssh-transferd-experiment:rrsync",
+      "service_start_wall_seconds" : 0.579025983810425,
+      "users" : 1
+   },
+   {
+      "image" : "ssh-transferd-experiment:rrsync",
+      "service_start_wall_seconds" : 1.42218208312988,
+      "users" : 10
+   },
+   {
+      "image" : "ssh-transferd-experiment:rrsync",
+      "service_start_wall_seconds" : 13.6489391326904,
+      "users" : 100
+   }
+]
