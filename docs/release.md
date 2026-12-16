@@ -104,12 +104,20 @@ authentication failure, not a transfer/security scenario failure. The runner's
 Docker Hub credentials can affect public pulls even though the workflow does not
 perform a Docker Hub login.
 
-The manual full workflow uses `tests/acceptance/github-full.sh` with an empty,
-private temporary Docker configuration under `RUNNER_TEMP`. Public base-image
-pulls are anonymous, without reading or changing the runner's inherited credentials
-or helpers. The configuration is removed on exit, including test failure. This
-wrapper is specific to GitHub's local default Docker daemon, not a replacement for
-the developer's Docker Desktop context/configuration.
+Every Docker job in CI, manual full acceptance and both release workflows now
+starts with **Isolate Docker registry configuration**, immediately after checkout
+and before builds or registry logins. It creates an empty private configuration
+under `RUNNER_TEMP` and writes `DOCKER_CONFIG` to `GITHUB_ENV` for subsequent steps.
+Public base-image pulls therefore do not inherit runner credentials or helpers.
+Explicit `docker/login-action` steps still authenticate only to GHCR using this
+job-scoped configuration. The step is inline, so published-client checks can still
+check out older tags without needing a new helper file in that tag.
+
+GitHub clears `RUNNER_TEMP` at job boundaries, subject to file ownership; see the
+[runner variable reference](https://docs.github.com/en/actions/reference/workflows-and-actions/variables).
+The manual full wrapper also keeps its step-private configuration and exit cleanup.
+These settings target GitHub's local default Docker daemon; developer Docker
+Desktop contexts/configuration are unchanged.
 
 GHCR authentication remains inside the test client with a separate temporary
 configuration and the read-only repository token. Do not use a GitHub token as a

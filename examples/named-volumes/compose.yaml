@@ -1,7 +1,7 @@
 services:
   ssh-transferd:
     build: ../..
-    image: ssh-transferd:1.0.2
+    image: ssh-transferd:1.0.3
     ports:
       - "127.0.0.1:2222:22"
     restart: unless-stopped
@@ -13,7 +13,7 @@ services:
       - alice:/jails/alice/data:rw
       - bob:/jails/bob/data:ro
   init-data:
-    image: ssh-transferd:1.0.2
+    image: ssh-transferd:1.0.3
     profiles: [init]
     entrypoint: ["/bin/sh", "-ec"]
     command:

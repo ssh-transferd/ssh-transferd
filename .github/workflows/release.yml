@@ -23,6 +23,12 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+      - name: Isolate Docker registry configuration
+        run: |
+          umask 077
+          docker_config=$(mktemp -d "${RUNNER_TEMP:?}/ssh-transferd-docker.XXXXXXXX")
+          printf '%s\n' '{"auths":{}}' > "$docker_config/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$docker_config" >> "${GITHUB_ENV:?}"
       - name: Validate version
         env:
           VERSION: ${{ inputs.version }}
@@ -75,6 +81,12 @@ jobs:
       RELEASE_DIR: ${{ github.workspace }}/.release-state
     steps:
       - uses: actions/checkout@v7
+      - name: Isolate Docker registry configuration
+        run: |
+          umask 077
+          docker_config=$(mktemp -d "${RUNNER_TEMP:?}/ssh-transferd-docker.XXXXXXXX")
+          printf '%s\n' '{"auths":{}}' > "$docker_config/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$docker_config" >> "${GITHUB_ENV:?}"
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.version }}
@@ -143,6 +155,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      - name: Isolate Docker registry configuration
+        run: |
+          umask 077
+          docker_config=$(mktemp -d "${RUNNER_TEMP:?}/ssh-transferd-docker.XXXXXXXX")
+          printf '%s\n' '{"auths":{}}' > "$docker_config/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$docker_config" >> "${GITHUB_ENV:?}"
       - name: Smoke exact published index on native runner
         env:
           DIGEST: ${{ needs.publish.outputs.digest }}

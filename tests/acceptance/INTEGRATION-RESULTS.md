@@ -1,5 +1,25 @@
 # Acceptance integration results
 
+## Job-wide Docker authentication isolation — 2026-12-16
+
+The latest supplied log is CI, not manual full acceptance. Both native runner
+jobs failed before tests when Docker Hub returned 401 while resolving Alpine
+3.25.0. The v1.0.2 step-private isolation only covered manual full acceptance;
+CI still used its inherited Docker configuration. Credential values and their
+origin are not visible in the supplied logs.
+
+An inline initialization step now creates an empty private Docker configuration
+and exports it through GITHUB_ENV in all eight jobs of the four workflows, before
+any build or explicit registry login. Explicit GHCR logins remain in place. Inline
+setup also works when a published-client job checks out an older candidate tag.
+
+The new regression test failed for all eight missing job initializers before the
+change. Its 64 assertions now pass, executing each actual workflow setup block and
+checking ordering, exported config, empty auth/helper state, permissions and
+unmodified inherited credentials. All 158 tooling assertions, shell units, release
+simulations, actionlint, perlcritic and Markdown checks passed locally. No new
+native GitHub run or successful Docker Hub pull from a GitHub runner is claimed.
+
 ## Alpine 3.25 base update — 2026-12-16
 
 Server and public client bases now use the maintainer-selected Alpine 3.25.0 index

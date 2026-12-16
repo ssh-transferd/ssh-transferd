@@ -31,6 +31,12 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
+      - name: Isolate Docker registry configuration
+        run: |
+          umask 077
+          docker_config=$(mktemp -d "${RUNNER_TEMP:?}/ssh-transferd-docker.XXXXXXXX")
+          printf '%s\n' '{"auths":{}}' > "$docker_config/config.json"
+          printf 'DOCKER_CONFIG=%s\n' "$docker_config" >> "${GITHUB_ENV:?}"
       - name: Full acceptance with Alpine client
         env:
           IMAGE: ${{ inputs.image }}

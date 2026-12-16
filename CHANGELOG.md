@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 — 2026-12-16
+
+- Initialize an isolated Docker registry configuration in all eight CI/release
+  jobs before any public pull or explicit GHCR login; extend the manual-only fix
+  to CI and publication checks without changing developer Docker configuration.
+
 ## 1.0.2 — 2026-12-16
 
 - Move server and public client bases to Alpine 3.25.0 at the maintainer-selected
