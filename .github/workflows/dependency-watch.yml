@@ -1,0 +1,23 @@
+name: Weekly dependency watch
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect upstream releases and Alpine package versions
+        run: sh tools/maintenance/check-updates.sh "$RUNNER_TEMP/dependency-watch"
+      - name: Publish version summary
+        run: cat "$RUNNER_TEMP/dependency-watch/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: dependency-watch-${{ github.run_id }}
+          path: ${{ runner.temp }}/dependency-watch/
+          retention-days: 90

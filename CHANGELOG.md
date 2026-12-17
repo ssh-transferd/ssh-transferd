@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 — 2026-12-17
+
+- Add a Monday 06:17 UTC dependency watch (also manual) for Alpine, OpenSSH, rsync,
+  BusyBox and OpenSSL, with upstream/current-Alpine metadata for AMD64 and ARM64,
+  job summaries and 90-day report artifacts; no automatic changes or publication.
+
 ## 1.0.4 — 2026-12-16
 
 - Accept mixed-case OpenSSH `sshd -T` directive names in agent/X11 forwarding

@@ -166,6 +166,52 @@ See [client usage and the shared runtime](client-container.md) for credentials,
 host ownership and the `ACCEPTANCE_TRANSFER_IMAGE` digest override. The public
 client needs no Docker socket; only its test derivative requires Docker access.
 
+## Weekly dependency watch
+
+**Weekly dependency watch** runs every Monday at **06:17 UTC** and can also be
+started with **Run workflow**. Scheduled runs use the default branch and may be
+delayed by GitHub; the workflow must be pushed to that branch before scheduling
+starts. See [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+It checks official release metadata for Alpine, portable OpenSSH, rsync, BusyBox
+and OpenSSL. It reports the latest upstream release archives (excluding prerelease
+names/signatures), the latest Alpine patch in each pinned base branch, the latest
+stable Alpine branch, and available critical APK versions from `main` for both
+x86_64/AMD64 and aarch64/ARM64. It queries both the configured branch(es) and the
+latest stable branch when different. Architecture-specific APK revisions are
+reported separately, not required to match. Alpine release detection does not
+check whether a matching Docker tag/digest has been published.
+
+Read the job summary or download `dependency-watch-<run-id>` (JSON, Markdown and
+raw source metadata, retained 90 days). New available versions are informational
+and do not fail the job. Download errors, invalid metadata, missing critical
+packages or unrecognized upstream listings fail explicitly instead of claiming
+nothing has changed. Reports are snapshots; earlier runs provide the history.
+
+This is available-version monitoring, not a CVE audit or inspection of deployed
+images. Alpine can backport security fixes or maintain an older upstream branch,
+so a different latest upstream version is not proof of vulnerability. The pinned
+base is the initial image: `apk upgrade` can already have installed a newer patch
+revision. Continue to review the actual release SBOM/inventories and Trivy results.
+
+The job only downloads metadata over HTTPS using curl/jq/tar; it does not use
+Docker or Docker Hub authentication. It has read-only repository permissions and
+never changes project sources, opens issues/PRs, creates tags, publishes images
+or deploys.
+Source parsing and report behavior have offline fixture tests in the normal CI.
+
+To inspect a report locally (requires curl, jq, tar and standard shell tools):
+
+```sh
+watch_parent=$(mktemp -d)
+sh tools/maintenance/check-updates.sh "$watch_parent/report"
+cat "$watch_parent/report/report.md"
+```
+
+The output directory must be new to avoid confusing a failed collection with a
+stale successful report. Base pins are read from the current server and public
+client Dockerfiles. The collector does not execute upstream code or APKBUILDs.
+
 ## v1 readiness review — 2026-12-16
 
 The maintainer reports successful server and client release workflows for v0.3.0.

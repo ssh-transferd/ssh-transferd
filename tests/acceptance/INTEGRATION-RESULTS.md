@@ -1,5 +1,24 @@
 # Acceptance integration results
 
+## Weekly dependency watch — 2026-12-17
+
+The new metadata-only workflow is scheduled Mondays at 06:17 UTC and supports
+manual dispatch. It reads official Alpine/OpenSSH/rsync/BusyBox/OpenSSL metadata,
+queries main APK indexes for both architectures in configured/latest stable
+branches and produces JSON/Markdown reports. It does not build, publish or deploy
+images, change versions or use Docker Hub credentials.
+
+Twenty offline fixture assertions passed, covering numeric version ordering,
+prerelease/signature exclusion, architecture-specific revisions, a newer stable
+branch, fetch errors, missing APKs, malformed JSON and unrecognized upstream HTML.
+All 194 tooling assertions, shell units and release simulations passed in the
+Alpine test client with network access disabled. ShellCheck, perlcritic, Markdown
+lint and actionlint passed. A separate live collection succeeded against the
+official endpoints and produced the complete report for both architectures.
+This validates metadata collection, not execution on native AMD64/ARM64 servers
+or execution of the GitHub schedule; no scheduled GitHub run was performed
+during this local validation.
+
 ## OpenSSH effective-policy keyword case — 2026-12-16
 
 Both supplied manual-full runs now reach acceptance on both native architectures:

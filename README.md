@@ -4,7 +4,7 @@
 
 A small Alpine-only container for SFTP, modern SCP and rsync daemon over SSH. Every account uses the same three protocols, the same data directory and one of two access modes (`rw` or `ro`). No interactive shell, no Python, no Perl, no Bash, no database, no separate rsync port.
 
-> v1.0.4 — current stable release. Supports SFTP, modern SCP and rsync daemon over SSH, with a shared OpenSSH/rsync client. See the [release evidence](docs/release.md#v1-readiness-review--2026-12-16), [security model and review](docs/security.md), and [support policy](SECURITY.md). GHCR image publication remains manual; a Git tag alone does not publish an image.
+> v1.0.5 — current stable release. Supports SFTP, modern SCP and rsync daemon over SSH, with a shared OpenSSH/rsync client. See the [release evidence](docs/release.md#v1-readiness-review--2026-12-16), [security model and review](docs/security.md), and [support policy](SECURITY.md). GHCR image publication remains manual; a Git tag alone does not publish an image.
 
 ## Quick start
 
@@ -132,6 +132,9 @@ to the server, public client and acceptance client. Updates stay within the
 configured **3.25** repository branch; moving to 3.26 or enabling edge repositories
 requires an explicit configuration change. Existing images and running containers
 do not update themselves: rebuild and recreate them to apply updates.
+
+The [weekly dependency watch](docs/release.md#weekly-dependency-watch) reports new
+Alpine and critical-component versions for review; it does not publish updates.
 
 ## Design and security
 
